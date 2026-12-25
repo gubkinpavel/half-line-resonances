@@ -8,8 +8,8 @@ public import HalfLine.ContourShift
 # The Paley–Wiener criterion
 
 An entire function which is square integrable on the real line and satisfies (2.2) belongs to
-`PW([a,b])`. The Fourier transform of `G|_ℝ` is shown to vanish outside `[a,b]` by moving the contour
-for the regularized functions `G(z) (i/(δz+i))^{N+2}` and letting `δ → 0`.
+`PW([a,b])`. The Fourier transform of `G|_ℝ` is shown to vanish outside `[a,b]` by moving the
+contour for the regularized functions `G(z) (i/(δz+i))^{N+2}` and letting `δ → 0`.
 -/
 
 @[expose] public section

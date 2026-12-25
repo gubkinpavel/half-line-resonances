@@ -82,7 +82,8 @@ theorem differentiableOn_halfLap (hg : IntegrableOn g (Ioi 0)) :
       Real.norm_of_nonneg ht.le]
     gcongr
     have h1 : t * (z.im / 2) + 1 ≤ Real.exp (t * (z.im / 2)) := Real.add_one_le_exp _
-    have h2 : Real.exp (-t * w.im) ≤ Real.exp (-(t * (z.im / 2))) := Real.exp_le_exp.2 (by nlinarith)
+    have h2 : Real.exp (-t * w.im) ≤ Real.exp (-(t * (z.im / 2))) :=
+      Real.exp_le_exp.2 (by nlinarith)
     calc Real.exp (-t * w.im) * t ≤ Real.exp (-(t * (z.im / 2))) * t := by gcongr
       _ = Real.exp (-(t * (z.im / 2))) * (t * (z.im / 2)) * (2 / z.im) := by field_simp
       _ ≤ Real.exp (-(t * (z.im / 2))) * Real.exp (t * (z.im / 2)) * (2 / z.im) := by
