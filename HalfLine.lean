@@ -22,6 +22,8 @@ public import HalfLine.Defs
 public import HalfLine.Density
 public import HalfLine.DensitySum
 public import HalfLine.Divide
+public import HalfLine.EigenFlip
+public import HalfLine.EigenMain
 public import HalfLine.Eigenvalues
 public import HalfLine.EntireLinear
 public import HalfLine.EntireZeros
@@ -29,6 +31,7 @@ public import HalfLine.EvenQuotient
 public import HalfLine.ExamplesLog
 public import HalfLine.ExamplesPower
 public import HalfLine.ExpType
+public import HalfLine.Flip
 public import HalfLine.FullMain
 public import HalfLine.FullNecessity
 public import HalfLine.GlueReal
