@@ -1,6 +1,14 @@
 module
 
 public import HalfLine.Defs
+public import HalfLine.Primitive
+public import HalfLine.HolomorphicIntegral
+public import HalfLine.Moments
+public import HalfLine.Volterra
+public import HalfLine.JostSeries
+public import HalfLine.Solutions
+public import HalfLine.ContourShift
+public import HalfLine.Divide
 
 /-!
 # Resonance sets on the half-line
