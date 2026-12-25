@@ -1,7 +1,12 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": [],
+  "theorem_names": [
+    "HalfLine.jostFunction_spec",
+    "HalfLine.isEigenvalue_iff",
+    "HalfLine.noEigenvalues_iff",
+    "HalfLine.regular_solution"
+  ],
   "definition_names": [],
   "permitted_axioms": [
     "propext",
