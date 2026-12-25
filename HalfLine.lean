@@ -1,10 +1,21 @@
 module
 
 public import HalfLine.AxisSign
+public import HalfLine.Balayage
 public import HalfLine.Blaschke
 public import HalfLine.BlaschkeConv
+public import HalfLine.Completion
+public import HalfLine.CompletionMain
 public import HalfLine.ContourShift
+public import HalfLine.CurveConformal
+public import HalfLine.CurveDecay
+public import HalfLine.CurveDomain
+public import HalfLine.CurvePhi
+public import HalfLine.CurvePreimage
+public import HalfLine.CurvePrimitive
 public import HalfLine.Defs
+public import HalfLine.Density
+public import HalfLine.DensitySum
 public import HalfLine.Divide
 public import HalfLine.Eigenvalues
 public import HalfLine.EntireLinear
@@ -19,6 +30,8 @@ public import HalfLine.HalfLineLog
 public import HalfLine.HalfLineProjection
 public import HalfLine.HalfPlane
 public import HalfLine.HolomorphicIntegral
+public import HalfLine.InclNecessity
+public import HalfLine.InclNecessityScale
 public import HalfLine.InnerBound
 public import HalfLine.InnerFactor
 public import HalfLine.Jost
@@ -45,6 +58,11 @@ public import HalfLine.MarchenkoReal
 public import HalfLine.MarchenkoSmooth
 public import HalfLine.MarchenkoUnit
 public import HalfLine.MarchenkoVolterra
+public import HalfLine.Masses
+public import HalfLine.MassesPoisson
+public import HalfLine.Measure
+public import HalfLine.MeasureKernel
+public import HalfLine.MeasureNorm
 public import HalfLine.Moments
 public import HalfLine.Pairing
 public import HalfLine.PaleyWiener
