@@ -4,6 +4,11 @@ public import HalfLine.AxisSign
 public import HalfLine.Balayage
 public import HalfLine.Blaschke
 public import HalfLine.BlaschkeConv
+public import HalfLine.Blocks
+public import HalfLine.BlocksAsymp
+public import HalfLine.BlocksCentres
+public import HalfLine.BlocksRiemann
+public import HalfLine.BlocksSum
 public import HalfLine.Completion
 public import HalfLine.CompletionMain
 public import HalfLine.ContourShift
