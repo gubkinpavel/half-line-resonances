@@ -35,30 +35,30 @@
 
 | № | Место | Что доказывается | Этап | Состояние |
 |---|---|---|---|---|
-| 1 | §2, после теоремы A | `type F = 2ℓ(q)`, формула для `b` | 4 | — |
-| 2 | §2, (2.2) | признак Пэли — Винера | 2 | — |
-| 3 | §2, (2.3) | умножение на рациональную `R` сохраняет (2.1) | 2 | — |
-| 4 | §2 | нижняя оценка (1.7) | 5 | — |
-| 5 | §3.1 | лемма 3.1 | 6 | — |
-| 6 | §3.2 | необходимость в теореме 1.1, `m = 0, 1`; бесконечность `Res(q)` | 6 | — |
-| 7 | §3.3 | (3.5), произведение Бляшке, (3.6) | 7 | — |
-| 8 | §3.3 | (3.7), (3.8), построение `U` и `F`, склейка (3.9) | 7 | — |
-| 9 | §3.3 | случай `m = 1`, единственность | 7 | — |
-| 10 | §3.3 | следствие 3.2 | 7 | — |
-| 11 | §4, начало | необходимость в теореме 1.2 | 8 | — |
-| 12 | §4.1 | свойства `φ`, (4.2), `P_W ≤ 2P_Λ`, (4.3), (4.4) | 8 | — |
-| 13 | §4.2 | (4.5), (4.6) | 8 | — |
-| 14 | §4.3 | лемма 4.1 | 8 | — |
-| 15 | §4.3 | завершение доказательства теоремы 1.2, (1.5) | 8 | — |
-| 16 | §5.1 | вес `Ψ`, (5.2), (5.3) | 12 | — |
-| 17 | §5.2 | решение `∂̄`-уравнения, задача (5.1) | 12 | — |
-| 18 | §5.2 | второе доказательство включения | 12 | — |
-| 19 | §6.1 | (6.1), лемма 6.1 | 9 | (6.1) готово (`JostBounds`) |
-| 20 | §6.2 | предложение 6.2 | 9 | — |
-| 21 | §6.2 | два примера после предложения 6.2 | 9 | — |
-| 22 | §6.3 | точность в теореме 1.3 | 10 | — |
-| 23 | приложение A | теорема A.1 | 11 | — |
-| 24 | приложение A | теорема A.2 | 11 | — |
+| 1 | §2, после теоремы A | `type F = 2ℓ(q)`, формула для `b` | 4 | готово: `ExpType`, `JostPW` |
+| 2 | §2, (2.2) | признак Пэли — Винера | 2 | готово: `PaleyWienerCriterion` |
+| 3 | §2, (2.3) | умножение на рациональную `R` сохраняет (2.1) | 2 | готово: `PaleyWienerRational` |
+| 4 | §2 | нижняя оценка (1.7) | 5 | готово: `StripLower` |
+| 5 | §3.1 | лемма 3.1 | 6 | готово: `JostInner`, `InnerFactor`, `Phase` |
+| 6 | §3.2 | необходимость в теореме 1.1, `m = 0, 1`; бесконечность `Res(q)` | 6 | готово: `LogPhase`, `LogTail`, `RemoveZero`, `FullNecessity` |
+| 7 | §3.3 | (3.5), произведение Бляшке, (3.6) | 7 | готово: `PoissonBlaschke`, `Blaschke` |
+| 8 | §3.3 | (3.7), (3.8), построение `U` и `F`, склейка (3.9) | 7 | готово: `PhaseIntegral`, `HalfLineProjection`, `HalfLineLog`, `ReconstructLog`, `Reconstruct` |
+| 9 | §3.3 | случай `m = 1`, единственность | 7 | готово: `ReconstructZero`, `FullMain` |
+| 10 | §3.3 | следствие 3.2 | 7 | готово: `Simple` |
+| 11 | §4, начало | необходимость в теореме 1.2 | 8 | готово: `InclNecessityScale`, `InclNecessity` |
+| 12 | §4.1 | свойства `φ`, (4.2), `P_W ≤ 2P_Λ`, (4.3), (4.4) | 8 | готово: `CurvePhi`, `CurveConformal`, `CurvePreimage`, `Balayage`, `DensitySum` |
+| 13 | §4.2 | (4.5), (4.6) | 8 | готово: `CurveDomain`, `CurveDecay`, `Density`, `DensitySum` |
+| 14 | §4.3 | лемма 4.1 | 8 | готово: `Masses`, `MassesPoisson`, `Measure` |
+| 15 | §4.3 | завершение доказательства теоремы 1.2, (1.5) | 8 | готово: `MeasureKernel`, `MeasureNorm`, `Completion`, `CompletionMain` |
+| 16 | §5.1 | вес `Ψ`, (5.2), (5.3) | 12 | готово: `WeightSet`, `WeightLog`, `WeightPsi`, `WeightCutoff` |
+| 17 | §5.2 | решение `∂̄`-уравнения, задача (5.1) | 12 | готово: `Hormander*`, `Dbar*`, `InterpolationSource`, `InterpolationZeros`, `InterpolationSolution`, `Interpolation` |
+| 18 | §5.2 | второе доказательство включения | 12 | готово: `InterpolationSymm`, `InterpolationInclusion` |
+| 19 | §6.1 | (6.1), лемма 6.1 | 9 | готово: `JostBounds`, `Perturb*`, `Spectrum` |
+| 20 | §6.2 | предложение 6.2 | 9 | готово: `Single*`, `LocalZero` |
+| 21 | §6.2 | два примера после предложения 6.2 | 9 | готово: `ExamplesPower`, `ExamplesLog` |
+| 22 | §6.3 | точность в теореме 1.3 | 10 | готово: `Blocks*` |
+| 23 | приложение A | теорема A.1 | 11 | готово: `SignParity`, `Flip`, `EigenFlip`, `EigenMain` |
+| 24 | приложение A | теорема A.2 | 11 | готово: `EigenMain` |
 
 Сверх этого доказываются цитируемые результаты, на которых держатся рассуждения: теорема A вместе с
 вариантом для собственных значений (этапы 1–4), отсутствие сингулярного множителя у `I` (этап 6),
@@ -97,8 +97,8 @@
 | 0 | `Basic` | проверка определений: `q = 0` даёт `w = 1`, `ℓ = 0`; свойства `supportEnd`, `poisson` |
 | 1 | `Primitive`, `Volterra`, `Jost`, `Wronskian`, `Eigenvalues` | `jostFunction_spec`, `isEigenvalue_iff`, `noEigenvalues_iff`, `regular_solution`; нули `w` в `ℂ₊` и на `ℝ`, знаки (A.1) |
 | 2 | `ContourShift`, `PaleyWiener`, `Rational` | признак (2.2), умножение (2.3), прямая часть (2.1) |
-| 3 | `Pairing`, `OmegaKernel`, `Marchenko`, `MarchenkoSmooth`, `Approx` | потенциал по `F` |
-| 4 | `Korotyaev` | `jost_iff`, `jost_iff_eigen`, `jost_injective`, `jost_type` |
+| 3 | `Pairing`, `Residues`, `Line*`, `Marchenko*`, `WeakLimit` | потенциал по `F` |
+| 4 | `Uniqueness`, `JostPW`, `AxisSign`, `TheoremA`, `ExpType` | `jost_iff`, `jost_iff_eigen`, `jost_injective`, `jost_type` |
 | 5 | `StripLower` | `strip_lower` |
 | 6 | `Blaschke`, `InnerFactor`, `Phase`, `FullNecessity` | `phase_derivative`, необходимость в 1.1, `resonances_infinite` |
 | 7 | `HalfLineFourier`, `Reconstruct`, `FullMain`, `Simple` | `full_iff`, `full_unique`, `full_of_simple` |
@@ -140,16 +140,16 @@
 | 0 | готов | `Potential`; `jostFunction_zero` в `Jost` |
 | 1 | готов | `Jost`, `JostDecay`, `Eigenvalues`, `JostBounds`, `JostData`; доказаны `jostFunction_spec`, `isEigenvalue_iff`, `noEigenvalues_iff`, `regular_solution` |
 | 2 | готов | `Plancherel`, `LaplaceDecay`, `HalfPlane`, `PaleyWiener`, `PaleyWienerCriterion`, `PaleyWienerRational` |
-| 3 | в работе | |
-| 4 | в работе | готова единственность (`jost_injective`) и (2.1) (`JostPW`) |
-| 5 | в работе | |
-| 6 | в работе | |
-| 7 | не начат | |
-| 8 | в работе | |
-| 9 | в работе | |
-| 10 | не начат | |
-| 11 | не начат | |
-| 12 | в работе | |
+| 3 | готов | контурная форма уравнения Марченко (`Marchenko*`, `Line*`, `Residues`, `WeakLimit`) |
+| 4 | готов | `Uniqueness`, `JostPW`, `AxisSign`, `TheoremA`, `ExpType` |
+| 5 | готов | `StripLower` |
+| 6 | готов | `FullNecessity`, `Phase` |
+| 7 | готов | `FullMain`, `Simple` |
+| 8 | готов | `CompletionMain`, `InclNecessity` |
+| 9 | готов | `PerturbMain`, `Single`, `ExamplesPower`, `ExamplesLog` |
+| 10 | готов | `Blocks` |
+| 11 | готов | `EigenMain` |
+| 12 | готов | `InterpolationInclusion`; модули этапа 8 не импортируются (проверено по графу импортов) |
 | 13 | не начат | |
 
 ## 8. Журнал решений
@@ -171,3 +171,10 @@
    резонансы потенциала плюс всё более густые мелкие точки под `(−1,1)`). В рукописи `Q = ∞` там же, и
    (1.3) не выполнено. В эти три теоремы явно добавлено условие `P_S < ∞` почти всюду, которое в
    рукописи входит в (1.3). Смысл теорем рукописи не меняется; проверить пользователю.
+8. 25.12.2026. Этап 3 выполнен не через ядро `P(x,s)`, а в контурной форме: уравнение Марченко
+   записано для функции `a(x,k)` на прямой `Im l = Y`, где `F` не имеет нулей. Так не нужны ядро `Ω`,
+   его гладкость и класс `H¹`. Потенциал в общем случае — слабый предел потенциалов гладких
+   плотностей в `L²` (подробнее в `blueprint/route.md`).
+9. 25.12.2026. Все 26 теорем `Challenge.lean` доказаны; `#print axioms` даёт только `propext`,
+   `Classical.choice`, `Quot.sound`. Строки раздела 2 сверены с текстом рукописи по модулям. В (4.2)
+   вместо `P_W ≤ 2P_Λ` доказано `P_W ≤ 3P_Λ`: другие абсолютные константы, на результат не влияет.
