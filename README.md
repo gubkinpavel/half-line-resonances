@@ -39,4 +39,8 @@ The repository follows the format of the [Palomar registry](https://submit.palom
 
 ## AI statement
 
-The use of AI in the manuscript is described there. The statements, the plan and this README were written by an AI agent, Claude Code (Claude Opus 5.6), from the manuscript and the instructions of the human author. The Lean statements have not yet been checked against the manuscript by a human.
+The use of AI in the manuscript is described there. The statements, the plan and this README were written by an AI agent, Claude Code (Claude Opus 5.6), from the manuscript and the instructions of a human author. The Lean statements have not yet been checked against the manuscript by a human.
+
+## Human authors
+
+Yurii Belov and Pavel Gubkin.

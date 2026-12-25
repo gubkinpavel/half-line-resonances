@@ -8,7 +8,7 @@ project:
     resonance sets in terms of the Poisson density, a criterion for a multiset to be contained in a
     resonance set, and the sharp width of the resonance-free logarithmic strip for potentials
     supported on a fixed interval. The statements are written; no theorem is proved yet.
-  authors: ["Pavel Gubkin"]
+  authors: ["Yurii Belov", "Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
   license: "Apache-2.0"
 classification:
@@ -22,8 +22,9 @@ sources:
     location: "All theorems and proofs, including Theorem A and the appendix"
     relationship: "formalizes"
     note: >-
-      Manuscript kept with the project. Its AI disclosure describes the use of AI models. The
-      licence of the manuscript has not been settled yet.
+      Manuscript bundled with the repository. Its AI disclosure describes the use of AI models. The
+      authors license the TeX source and the PDF under Apache-2.0 (see NOTICE).
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Discretization of inverse scattering on a half line"
     authors: ["Evgeny L. Korotyaev"]
