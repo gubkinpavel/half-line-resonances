@@ -3,10 +3,26 @@ module
 --@ challenge
 public import Mathlib
 --@ solution
+public import HalfLine.Blocks
+public import HalfLine.CompletionMain
 public import HalfLine.Defs
+public import HalfLine.EigenMain
 public import HalfLine.Eigenvalues
+public import HalfLine.ExamplesLog
+public import HalfLine.ExamplesPower
+public import HalfLine.ExpType
+public import HalfLine.FullMain
+public import HalfLine.FullNecessity
+public import HalfLine.Interpolation
+public import HalfLine.InterpolationInclusion
 public import HalfLine.Jost
 public import HalfLine.JostBounds
+public import HalfLine.PerturbMain
+public import HalfLine.Phase
+public import HalfLine.Simple
+public import HalfLine.Single
+public import HalfLine.StripLower
+public import HalfLine.TheoremA
 public import HalfLine.Uniqueness
 --@ end
 
@@ -207,16 +223,16 @@ theorem noEigenvalues_iff (q : ℝ → ℝ) (hq : IsPotential q) :
   exact noEigenvalues_iff_main q hq
 --@ end
 
---@ pending
 /-- **Theorem A** (Korotyaev), characterization of the Jost functions. -/
 theorem jost_iff (ℓ : ℝ) (hℓ : 0 < ℓ) (F : ℂ → ℂ) :
     (∃ q : ℝ → ℝ, IsPotential q ∧ supportEnd q ≤ ℓ ∧ NoEigenvalues q ∧ jostFunction q = F) ↔
       Differentiable ℂ F ∧ (∀ z, F (-conj z) = conj (F z)) ∧ (∀ z : ℂ, 0 < z.im → F z ≠ 0) ∧
       (∀ x : ℝ, x ≠ 0 → F x ≠ 0) ∧ analyticOrderAt F 0 ≤ 1 ∧
       ∃ b : ℝ, IsPaleyWiener (fun z => z * (F z - 1) - I * b) 0 (2 * ℓ) := by
+--@ proof
+  exact jost_iff_main ℓ hℓ F
 --@ end
 
---@ pending
 /-- **Theorem A** with eigenvalues, as used in Appendix A. The zeros of `F` in the upper half-plane
 are the points `iκ`, `κ ∈ K`; they are simple and satisfy (A.1), `(-1)^j F(-iκ_j) > 0`, where `j` is
 the number of points of `K` in `[κ_j,∞)`. -/
@@ -228,6 +244,8 @@ theorem jost_iff_eigen (ℓ : ℝ) (hℓ : 0 < ℓ) (K : Finset ℝ) (hK : ∀ �
       (∀ κ ∈ K, 0 < (-1 : ℝ) ^ (K.filter (κ ≤ ·)).card * (F (-(κ * I))).re) ∧
       (∀ x : ℝ, x ≠ 0 → F x ≠ 0) ∧ analyticOrderAt F 0 ≤ 1 ∧
       ∃ b : ℝ, IsPaleyWiener (fun z => z * (F z - 1) - I * b) 0 (2 * ℓ) := by
+--@ proof
+  exact jost_iff_eigen_main ℓ hℓ K hK F
 --@ end
 
 /-- **Theorem A**, uniqueness. The Jost function determines the potential. -/
@@ -237,26 +255,27 @@ theorem jost_injective (q₁ q₂ : ℝ → ℝ) (h₁ : IsPotential q₁) (h₂
   exact jost_injective_main q₁ q₂ h₁ h₂ h
 --@ end
 
---@ pending
 /-- **Theorem A**, last part: `type w = 2ℓ(q)` and `2b = ∫ q`. -/
 theorem jost_type (q : ℝ → ℝ) (hq : IsPotential q) :
     HasExpType (jostFunction q) (2 * supportEnd q) ∧ ∀ ℓ b : ℝ, 0 ≤ ℓ →
       IsPaleyWiener (fun z => z * (jostFunction q z - 1) - I * b) 0 (2 * ℓ) →
       2 * b = ∫ t in Set.Ioi 0, q t := by
+--@ proof
+  exact jost_type_main q hq
 --@ end
 
 /-! ### Theorem 1.1 -/
 
---@ pending
 /-- **Lemma 3.1**. If `w(0) ≠ 0`, then `Im (w'(x)/w(x)) = ℓ(q) - P(x)` on the real line, where `P` is
 the Poisson density of the resonances, and `P` is bounded. -/
 theorem phase_derivative (q : ℝ → ℝ) (hq : IsPotential q) (hne : NoEigenvalues q)
     (h0 : jostFunction q 0 ≠ 0) (S : ℂ → ℕ) (hS : HasResonanceSet q S) :
     poissonSup S < ⊤ ∧ ∀ x : ℝ,
       (deriv (jostFunction q) x / jostFunction q x).im = supportEnd q - (poisson S x).toReal := by
+--@ proof
+  exact phase_derivative_main q hq hne h0 S hS
 --@ end
 
---@ pending
 /-- **Theorem 1.1**, criterion. The manuscript also assumes that the multiset is discrete; this
 follows from either side. -/
 theorem full_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetric S)
@@ -264,9 +283,10 @@ theorem full_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetri
     (∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ HasResonanceSet q S) ↔
       ∃ (ℓ β : ℝ) (m : ℕ), 0 < ℓ ∧ m ≤ 1 ∧ (∀ᵐ x : ℝ, poisson S x < ⊤) ∧
         PhaseCondition (phaseQ S m ℓ) β := by
+--@ proof
+  exact full_iff_main S hS hsymm hne
 --@ end
 
---@ pending
 /-- **Theorem 1.1**, second part. The potential is unique, and `ℓ`, `m`, `β` are the right endpoint
 of its support, the order of the zero of `w` at the origin and `m + ½ ∫ q`. -/
 theorem full_unique (S : ℂ → ℕ) (q : ℝ → ℝ) (hq : IsPotential q) (hE : NoEigenvalues q)
@@ -276,15 +296,17 @@ theorem full_unique (S : ℂ → ℕ) (q : ℝ → ℝ) (hq : IsPotential q) (hE
         β = m + 1 / 2 * ∫ t in Set.Ioi 0, q t) ∧
     ∀ q' : ℝ → ℝ, IsPotential q' → NoEigenvalues q' → HasResonanceSet q' S →
       q' =ᵐ[volume.restrict (Set.Ioi 0)] q := by
+--@ proof
+  exact full_unique_main S q hq hE hR hne
 --@ end
 
---@ pending
 /-- A remark in Section 3.2: a nonzero potential has infinitely many resonances. -/
 theorem resonances_infinite (q : ℝ → ℝ) (hq : IsPotential q) (hE : NoEigenvalues q)
     (hℓ : 0 < supportEnd q) : {z : ℂ | resonanceMult q z ≠ 0}.Infinite := by
+--@ proof
+  exact resonances_infinite_main q hq hE hℓ
 --@ end
 
---@ pending
 /-- **Corollary 3.2**, a simple sufficient condition. -/
 theorem full_of_simple (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetric S) (ℓ β : ℝ)
     (hℓ : 0 < ℓ) (hfin : ∀ᵐ x : ℝ, poisson S x < ⊤)
@@ -292,27 +314,30 @@ theorem full_of_simple (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSy
     (h0 : ∫ x, phaseQ S 0 ℓ x = 0) (hx : MemLp (fun x : ℝ => x ^ 2 * phaseQ S 0 ℓ x - β) 2) :
     ∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ HasResonanceSet q S ∧ supportEnd q = ℓ ∧
       jostFunction q 0 ≠ 0 := by
+--@ proof
+  exact full_of_simple_main S hS hsymm ℓ β hℓ hfin h1 h2 h0 hx
 --@ end
 
 /-! ### Theorem 1.2 -/
 
---@ pending
 /-- **Theorem 1.2**, criterion. -/
 theorem incl_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) :
     (∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ InResonanceSet S q) ↔
       poissonSup S < ⊤ ∧ ∃ c : ℝ, 0 < c ∧ OutsideLogStrip S c := by
+--@ proof
+  exact incl_iff_main S hS
 --@ end
 
---@ pending
 /-- **Theorem 1.2**, second part: the potential can be supported on `[0,ℓ]` with
 `ℓ = C (1 + D(S) + 1/c)`, where `C` is an absolute constant. -/
 theorem incl_length : ∃ C : ℝ, 0 < C ∧ ∀ S : ℂ → ℕ, InLowerHalfPlane S → poissonSup S < ⊤ →
     ∀ c : ℝ, 0 < c → OutsideLogStrip S c →
       ∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ InResonanceSet S q ∧
         supportEnd q ≤ C * (1 + (poissonSup S).toReal + 1 / c) := by
+--@ proof
+  exact incl_length_main
 --@ end
 
---@ pending
 /-- **Section 5**, the interpolation problem (5.1), from which the second proof of Theorem 1.2
 follows. There is a type `τ` such that for every large `σ` some `g ∈ PW([-τ,τ])` satisfies
 `g(0) = 0` and `g(z) = z e^{-iσz}` on `S` with multiplicities; its `L²` norm tends to zero as
@@ -322,9 +347,10 @@ theorem interpolation (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hD : poissonS
     ∃ τ : ℝ, 0 < τ ∧ ∀ η : ℝ, 0 < η → ∃ σ₀ : ℝ, ∀ σ : ℝ, σ₀ ≤ σ →
       ∃ g : ℂ → ℂ, IsPaleyWiener g (-τ) τ ∧ (∫ x : ℝ, ‖g x‖ ^ 2) ≤ η ∧ g 0 = 0 ∧
         ∀ z : ℂ, (S z : ℕ∞) ≤ analyticOrderAt (fun u => g u - u * cexp (-I * σ * u)) z := by
+--@ proof
+  exact interpolation_main S hS hD c hc hstrip
 --@ end
 
---@ pending
 /-- **Section 5**, conclusion: the second proof of sufficiency in Theorem 1.2, which does not use
 Theorem 1.1. For every large `σ` the potential can be chosen so that
 `z (w(z) - 1) ∈ PW([σ-τ,σ+τ])`, that is, (2.1) holds with `b = 0`. -/
@@ -333,18 +359,20 @@ theorem interpolation_inclusion (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hD 
     ∃ τ σ₀ : ℝ, 0 < τ ∧ τ < σ₀ ∧ ∀ σ : ℝ, σ₀ ≤ σ →
       ∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ InResonanceSet S q ∧
         IsPaleyWiener (fun z => z * (jostFunction q z - 1)) (σ - τ) (σ + τ) := by
+--@ proof
+  exact interpolation_inclusion_main S hS hD c hc hstrip
 --@ end
 
 /-! ### Theorem 1.3 -/
 
---@ pending
 /-- **Theorem 1.3**, lower bound. As noted in Appendix A, eigenvalues are allowed. -/
 theorem strip_lower (q : ℝ → ℝ) (hq : IsPotential q) (hℓ : supportEnd q ≤ 1) (C : ℝ) :
     {z : ℂ | resonanceMult q z ≠ 0 ∧
       -z.im < 1 / 2 * Real.log ‖z‖ + 1 / 4 * Real.log (Real.log ‖z‖) + C}.Finite := by
+--@ proof
+  exact strip_lower_main q hq hℓ C
 --@ end
 
---@ pending
 /-- **Theorem 1.3**, sharpness. -/
 theorem strip_sharp (ω : ℝ → ℝ) (hmono : MonotoneOn ω (Set.Ici 0))
     (hunb : Tendsto ω atTop atTop) :
@@ -352,6 +380,8 @@ theorem strip_sharp (ω : ℝ → ℝ) (hmono : MonotoneOn ω (Set.Ici 0))
       (∀ n, resonanceMult q (z n) ≠ 0) ∧ Tendsto (fun n => ‖z n‖) atTop atTop ∧
       ∀ n, -(z n).im <
         1 / 2 * Real.log ‖z n‖ + 1 / 4 * Real.log (Real.log ‖z n‖) + ω ‖z n‖ := by
+--@ proof
+  exact strip_sharp_main ω hmono hunb
 --@ end
 
 /-! ### Section 6: perturbations of the Dirichlet spectrum -/
@@ -365,7 +395,6 @@ theorem regular_solution (q : ℝ → ℝ) (hq : IsPotential q) (hℓ : supportE
   exact regular_solution_main q hq hℓ z u u' hu h0 h1
 --@ end
 
---@ pending
 /-- **Lemma 6.1**. The sequence `a_j = π k_j` may be finite or infinite. -/
 theorem realize {ι : Type} [Nonempty ι] (k : ι → ℕ) (d : ι → ℝ) (hk : Function.Injective k)
     (hk0 : ∀ j, 0 < k j) (hd : ∀ j, 0 < d j) (hd2 : Summable fun j => d j ^ 2)
@@ -379,9 +408,10 @@ theorem realize {ι : Type} [Nonempty ι] (k : ι → ℕ) (d : ι → ℝ) (hk 
             (1 + ∑' i : {i // i ≠ j}, 2 * d i / (α j ^ 2 - (Real.pi * k i) ^ 2))) ∧
         spectrumDD q = {E | ∃ n : ℕ, 0 < n ∧ n ∉ Set.range k ∧ E = Real.pi ^ 2 * n ^ 2} ∪
           Set.range fun j => α j ^ 2 := by
+--@ proof
+  exact realize_main k d hk hk0 hd hd2 hsmall
 --@ end
 
---@ pending
 /-- **Proposition 6.2**, isolated changes. The sequences are numbered from zero. -/
 theorem single (k : ℕ → ℕ) (d Y : ℕ → ℝ) (hk0 : 4 ≤ k 0) (hk : ∀ n, 2 * k n ≤ k (n + 1))
     (hd : ∀ n, 0 < d n ∧ d n ≤ 1) (hd2 : Summable fun n => d n ^ 2)
@@ -392,9 +422,10 @@ theorem single (k : ℕ → ℕ) (d Y : ℕ → ℝ) (hk0 : 4 ≤ k 0) (hk : ∀
         1 / 2 * Real.log (Real.log (Real.pi * k n / d n)))) atTop (𝓝 0) ∧
       ∃ z : ℕ → ℂ, (∀ᶠ n in atTop, resonanceMult q (z n) = 1) ∧
         Tendsto (fun n => z n - (Real.pi * k n - Real.pi / 4 - I * Y n)) atTop (𝓝 0) := by
+--@ proof
+  exact single_main k d Y hk0 hk hd hd2 hgrow hY
 --@ end
 
---@ pending
 /-- The first example after **Proposition 6.2**: resonances with
 `-Im z = (½ + θ) log Re z + ½ log((1+2θ)/θ) + o(1)`. -/
 theorem example_power (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 2) :
@@ -402,9 +433,10 @@ theorem example_power (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 2) :
       (∀ᶠ n in atTop, resonanceMult q (z n) = 1) ∧ Tendsto (fun n => (z n).re) atTop atTop ∧
       Tendsto (fun n => -(z n).im - ((1 / 2 + θ) * Real.log (z n).re +
         1 / 2 * Real.log ((1 + 2 * θ) / θ))) atTop (𝓝 0) := by
+--@ proof
+  exact example_power_main θ hθ hθ'
 --@ end
 
---@ pending
 /-- The second example after **Proposition 6.2**: a single potential with resonances at
 `-Im z_n = ½ log x_n + ½ log log x_n + ½ log n + o(1)`, where `x_n = Re z_n` and
 `log n = log log log x_n + O(1)`. -/
@@ -415,11 +447,12 @@ theorem example_log :
         1 / 2 * Real.log (Real.log (z n).re) + 1 / 2 * Real.log n)) atTop (𝓝 0) ∧
       ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
         |Real.log n - Real.log (Real.log (Real.log (z n).re))| ≤ C := by
+--@ proof
+  exact example_log_main
 --@ end
 
 /-! ### Appendix A: bound states -/
 
---@ pending
 /-- **Theorem A.1**, criterion. -/
 theorem eigen_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetric S)
     (hne : ∃ z, S z ≠ 0) (K : Finset ℝ) (hK : K.Nonempty) (hpos : ∀ κ ∈ K, 0 < κ) (m : ℕ)
@@ -428,9 +461,10 @@ theorem eigen_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetr
       analyticOrderAt (jostFunction q) 0 = m) ↔
     ParityCondition S K m ∧ (∀ᵐ x : ℝ, poisson S x < ⊤) ∧
       ∃ ℓ β : ℝ, 0 < ℓ ∧ PhaseCondition (phaseQEigen S K m ℓ) β := by
+--@ proof
+  exact eigen_iff_main S hS hsymm hne K hK hpos m hm
 --@ end
 
---@ pending
 /-- **Theorem A.1**, second part: uniqueness and the values of `ℓ` and `β`. -/
 theorem eigen_unique (S : ℂ → ℕ) (hne : ∃ z, S z ≠ 0) (K : Finset ℝ) (hK : K.Nonempty)
     (hpos : ∀ κ ∈ K, 0 < κ) (m : ℕ) (q : ℝ → ℝ) (hq : IsPotential q) (hR : HasResonanceSet q S)
@@ -439,14 +473,17 @@ theorem eigen_unique (S : ℂ → ℕ) (hne : ∃ z, S z ≠ 0) (K : Finset ℝ)
       ℓ = supportEnd q ∧ β = 1 / 2 * (∫ t in Set.Ioi 0, q t) + 2 * ∑ κ ∈ K, κ + m) ∧
     ∀ q' : ℝ → ℝ, IsPotential q' → HasResonanceSet q' S → HasEigenvalues q' K →
       analyticOrderAt (jostFunction q') 0 = m → q' =ᵐ[volume.restrict (Set.Ioi 0)] q := by
+--@ proof
+  exact eigen_unique_main S hne K hK hpos m q hq hR hE hm
 --@ end
 
---@ pending
 /-- **Theorem A.2**. Allowing eigenvalues does not change the class of multisets contained in
 resonance sets. -/
 theorem incl_eigen_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) :
     (∃ q : ℝ → ℝ, IsPotential q ∧ InResonanceSet S q) ↔
       poissonSup S < ⊤ ∧ ∃ c : ℝ, 0 < c ∧ OutsideLogStrip S c := by
+--@ proof
+  exact incl_eigen_iff_main S hS
 --@ end
 
 end HalfLine
