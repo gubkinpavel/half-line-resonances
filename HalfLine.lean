@@ -18,6 +18,8 @@ public import HalfLine.CurveDomain
 public import HalfLine.CurvePhi
 public import HalfLine.CurvePreimage
 public import HalfLine.CurvePrimitive
+public import HalfLine.DbarNormal
+public import HalfLine.DbarWeyl
 public import HalfLine.Defs
 public import HalfLine.Density
 public import HalfLine.DensitySum
@@ -40,10 +42,21 @@ public import HalfLine.HalfLineLog
 public import HalfLine.HalfLineProjection
 public import HalfLine.HalfPlane
 public import HalfLine.HolomorphicIntegral
+public import HalfLine.HormanderDivergence
+public import HalfLine.HormanderDual
+public import HalfLine.HormanderIdentity
+public import HalfLine.HormanderLimit
+public import HalfLine.HormanderWeight
 public import HalfLine.InclNecessity
 public import HalfLine.InclNecessityScale
 public import HalfLine.InnerBound
 public import HalfLine.InnerFactor
+public import HalfLine.Interpolation
+public import HalfLine.InterpolationInclusion
+public import HalfLine.InterpolationSolution
+public import HalfLine.InterpolationSource
+public import HalfLine.InterpolationSymm
+public import HalfLine.InterpolationZeros
 public import HalfLine.Jost
 public import HalfLine.JostBounds
 public import HalfLine.JostData
@@ -113,6 +126,10 @@ public import HalfLine.Uniqueness
 public import HalfLine.Volterra
 public import HalfLine.VolterraUnique
 public import HalfLine.WeakLimit
+public import HalfLine.WeightCutoff
+public import HalfLine.WeightLog
+public import HalfLine.WeightPsi
+public import HalfLine.WeightSet
 
 /-!
 # Resonance sets on the half-line
