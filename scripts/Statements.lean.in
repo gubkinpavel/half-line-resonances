@@ -7,6 +7,7 @@ public import HalfLine.Defs
 public import HalfLine.Eigenvalues
 public import HalfLine.Jost
 public import HalfLine.JostBounds
+public import HalfLine.Uniqueness
 --@ end
 
 --@ challenge
@@ -119,8 +120,8 @@ def OutsideLogStrip (S : ℂ → ℕ) (c : ℝ) : Prop :=
   ∀ z : ℂ, S z ≠ 0 → c * Real.log (Real.exp 1 + ‖z‖) ≤ -z.im
 
 /-- The function `Q(x) = P_S(x) + m/(1+x²) - ℓ` of Theorem 1.1. If `P_S(x) = ∞`, the first term is
-replaced by zero. For `S` in the lower half-plane such points form a null set or the whole line,
-and in the second case (1.3) fails. -/
+replaced by zero. The conditions of the manuscript on `Q` imply that `P_S` is finite almost
+everywhere, and the theorems that use them as a hypothesis state this separately. -/
 def phaseQ (S : ℂ → ℕ) (m : ℕ) (ℓ x : ℝ) : ℝ := (poisson S x).toReal + m / (1 + x ^ 2) - ℓ
 
 /-- Conditions (1.3) and (1.4) on `Q`: `(1+x²)^{1/2} Q(x) ∈ L²(ℝ)` and
@@ -229,10 +230,11 @@ theorem jost_iff_eigen (ℓ : ℝ) (hℓ : 0 < ℓ) (K : Finset ℝ) (hK : ∀ �
       ∃ b : ℝ, IsPaleyWiener (fun z => z * (F z - 1) - I * b) 0 (2 * ℓ) := by
 --@ end
 
---@ pending
 /-- **Theorem A**, uniqueness. The Jost function determines the potential. -/
 theorem jost_injective (q₁ q₂ : ℝ → ℝ) (h₁ : IsPotential q₁) (h₂ : IsPotential q₂)
     (h : jostFunction q₁ = jostFunction q₂) : q₁ =ᵐ[volume.restrict (Set.Ioi 0)] q₂ := by
+--@ proof
+  exact jost_injective_main q₁ q₂ h₁ h₂ h
 --@ end
 
 --@ pending
@@ -260,7 +262,8 @@ follows from either side. -/
 theorem full_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetric S)
     (hne : ∃ z, S z ≠ 0) :
     (∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ HasResonanceSet q S) ↔
-      ∃ (ℓ β : ℝ) (m : ℕ), 0 < ℓ ∧ m ≤ 1 ∧ PhaseCondition (phaseQ S m ℓ) β := by
+      ∃ (ℓ β : ℝ) (m : ℕ), 0 < ℓ ∧ m ≤ 1 ∧ (∀ᵐ x : ℝ, poisson S x < ⊤) ∧
+        PhaseCondition (phaseQ S m ℓ) β := by
 --@ end
 
 --@ pending
@@ -284,7 +287,8 @@ theorem resonances_infinite (q : ℝ → ℝ) (hq : IsPotential q) (hE : NoEigen
 --@ pending
 /-- **Corollary 3.2**, a simple sufficient condition. -/
 theorem full_of_simple (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetric S) (ℓ β : ℝ)
-    (hℓ : 0 < ℓ) (h1 : Integrable (phaseQ S 0 ℓ)) (h2 : MemLp (phaseQ S 0 ℓ) 2)
+    (hℓ : 0 < ℓ) (hfin : ∀ᵐ x : ℝ, poisson S x < ⊤)
+    (h1 : Integrable (phaseQ S 0 ℓ)) (h2 : MemLp (phaseQ S 0 ℓ) 2)
     (h0 : ∫ x, phaseQ S 0 ℓ x = 0) (hx : MemLp (fun x : ℝ => x ^ 2 * phaseQ S 0 ℓ x - β) 2) :
     ∃ q : ℝ → ℝ, IsPotential q ∧ NoEigenvalues q ∧ HasResonanceSet q S ∧ supportEnd q = ℓ ∧
       jostFunction q 0 ≠ 0 := by
@@ -422,7 +426,8 @@ theorem eigen_iff (S : ℂ → ℕ) (hS : InLowerHalfPlane S) (hsymm : IsSymmetr
     (hm : m ≤ 1) :
     (∃ q : ℝ → ℝ, IsPotential q ∧ HasResonanceSet q S ∧ HasEigenvalues q K ∧
       analyticOrderAt (jostFunction q) 0 = m) ↔
-    ParityCondition S K m ∧ ∃ ℓ β : ℝ, 0 < ℓ ∧ PhaseCondition (phaseQEigen S K m ℓ) β := by
+    ParityCondition S K m ∧ (∀ᵐ x : ℝ, poisson S x < ⊤) ∧
+      ∃ ℓ β : ℝ, 0 < ℓ ∧ PhaseCondition (phaseQEigen S K m ℓ) β := by
 --@ end
 
 --@ pending

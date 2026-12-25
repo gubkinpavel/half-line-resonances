@@ -4,6 +4,7 @@ public import HalfLine.Defs
 public import HalfLine.Eigenvalues
 public import HalfLine.Jost
 public import HalfLine.JostBounds
+public import HalfLine.Uniqueness
 
 /-!
 # Solution
@@ -44,6 +45,10 @@ theorem noEigenvalues_iff (q : ℝ → ℝ) (hq : IsPotential q) :
 
 
 
+/-- **Theorem A**, uniqueness. The Jost function determines the potential. -/
+theorem jost_injective (q₁ q₂ : ℝ → ℝ) (h₁ : IsPotential q₁) (h₂ : IsPotential q₂)
+    (h : jostFunction q₁ = jostFunction q₂) : q₁ =ᵐ[volume.restrict (Set.Ioi 0)] q₂ := by
+  exact jost_injective_main q₁ q₂ h₁ h₂ h
 
 
 /-! ### Theorem 1.1 -/

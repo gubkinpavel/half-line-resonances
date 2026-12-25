@@ -56,7 +56,9 @@ fidelity:
     Statements. Solutions are pairs (f, f') related by integral equations, since q is only square
     integrable. Multisets are multiplicity functions, and the assumption that they are discrete is
     omitted because it follows from either side of the criteria. The Dirichlet condition at zero,
-    implicit in the manuscript, is explicit in the definition of eigenvalues. The lower bound in
+    implicit in the manuscript, is explicit in the definition of eigenvalues. In Theorem 1.1,
+    Corollary 3.2 and Theorem A.1 the finiteness of the Poisson density almost everywhere, implicit
+    in condition (1.3), is an explicit condition, because Q is defined with values in the reals. The lower bound in
     Theorem 1.3 is stated without the assumption on eigenvalues, as remarked in Appendix A.
 review:
   status: "unchecked"

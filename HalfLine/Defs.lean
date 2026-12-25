@@ -89,8 +89,8 @@ def OutsideLogStrip (S : ℂ → ℕ) (c : ℝ) : Prop :=
   ∀ z : ℂ, S z ≠ 0 → c * Real.log (Real.exp 1 + ‖z‖) ≤ -z.im
 
 /-- The function `Q(x) = P_S(x) + m/(1+x²) - ℓ` of Theorem 1.1. If `P_S(x) = ∞`, the first term is
-replaced by zero. For `S` in the lower half-plane such points form a null set or the whole line,
-and in the second case (1.3) fails. -/
+replaced by zero. The conditions of the manuscript on `Q` imply that `P_S` is finite almost
+everywhere, and the theorems that use them as a hypothesis state this separately. -/
 def phaseQ (S : ℂ → ℕ) (m : ℕ) (ℓ x : ℝ) : ℝ := (poisson S x).toReal + m / (1 + x ^ 2) - ℓ
 
 /-- Conditions (1.3) and (1.4) on `Q`: `(1+x²)^{1/2} Q(x) ∈ L²(ℝ)` and

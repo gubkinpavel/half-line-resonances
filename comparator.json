@@ -5,6 +5,7 @@
     "HalfLine.jostFunction_spec",
     "HalfLine.isEigenvalue_iff",
     "HalfLine.noEigenvalues_iff",
+    "HalfLine.jost_injective",
     "HalfLine.regular_solution"
   ],
   "definition_names": [],
