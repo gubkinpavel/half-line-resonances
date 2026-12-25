@@ -1,0 +1,1133 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsfonts}
+\usepackage{amssymb, amsthm}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\numberwithin{equation}{section}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,microtype,needspace}
+
+\usepackage{xcolor}
+\definecolor{webgreen}{rgb}{0,.5,0}
+\definecolor{webbrown}{rgb}{.6,0,0}
+\definecolor{RoyalBlue}{cmyk}{1, 0.50, 0, 0}
+\usepackage[colorlinks=true, breaklinks=true, urlcolor=webbrown, linkcolor=RoyalBlue, citecolor=webgreen]{hyperref}
+
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+
+\def\geq{\geqslant}
+\def\ge{\geqslant}
+\def\leq{\leqslant}
+\def\le{\leqslant}
+
+\def\ol{\overline}
+\def\wh{\widehat}
+\def\eps{\epsilon}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cm}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cp}{\Cm_+}
+\newcommand{\Cmi}{\Cm_-}
+\newcommand{\PW}{\mathcal{PW}}
+\newcommand{\dd}{\,d}
+
+\renewcommand{\proofname}{Proof}
+\renewcommand{\Im}{\mathop{\mathrm{Im}}\nolimits}
+\renewcommand{\Re}{\mathop{\mathrm{Re}}\nolimits}
+\DeclareMathOperator{\DD}{DD}
+\DeclareMathOperator{\DN}{DN}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{knownthm}{Theorem}
+\renewcommand{\theknownthm}{\Alph{knownthm}}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{proposition}[thm]{Proposition}
+\newtheorem{corol}[thm]{Corollary}
+\newtheorem{question}{Question}
+
+
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\type}{\operatorname{type}}
+\allowdisplaybreaks[2]
+\title[Resonance sets and the logarithmic strip]{Resonance sets and the logarithmic strip for Schr\"odinger operators on the half-line}
+\author{Yurii Belov}
+\author{Pavel Gubkin}
+\address{
+    \begin{flushleft} 
+		Yurii Belov: j\_b\_juri\_belov@mail.ru 
+        \vspace{0.1cm}
+        \\Department of Mathematics and Computer Science, St. Petersburg State University\\
+        14th Line 29b, Vasilyevsky Island, St. Petersburg, Russia, 199178
+\end{flushleft}
+}
+\address{
+    \begin{flushleft} 
+		Pavel Gubkin: gubkin@math.uni-bonn.de, gubkin.pv@yandex.ru 
+        \vspace{0.1cm}
+        \\Mathematical Institute, University of Bonn, Endenicher Allee 60, 53115 Bonn, Germany
+\end{flushleft}
+}
+% \address{Pavel Gubkin, Mathematical Institute, University of Bonn, Endenicher Allee 60, 53115 Bonn, Germany}
+% \email{gubkin@math.uni-bonn.de, gubkin.pv@yandex.ru}
+\subjclass[2020]{Primary 34L25, 34A55. Secondary 30D15, 30H10}
+\keywords{Schr\"odinger operator, inverse resonance problem, Jost function, Poisson kernel, Paley--Wiener space}
+\date{}
+\hypersetup{pdftitle={Resonance sets and the logarithmic strip for Schroedinger operators on the half-line},pdfauthor={Yurii Belov, Pavel Gubkin}}
+\begin{document}
+\begin{abstract}
+We characterize resonance sets of Schr\"odinger operators on the half-line with compactly supported potentials in terms of the Poisson density, and prove that a resonance set can contain any set that satisfies the forbidden domain condition and the uniform Blaschke condition. We also obtain a sharp bound on the width of the forbidden domain for potentials supported on a fixed interval. This is a follow-up to our previous work~\cite{BG}.
+% Previous abstract:
+% We characterize the multisets that can be included in the resonances of a real compactly supported $L^2$ potential on the half-line. The two conditions are a logarithmic lower bound on the depth of the points and boundedness of the sum of their Poisson kernels. We also give a criterion for the prescribed multiset to be the full set of resonances. If the potential is supported in $[0,1]$, then
+% $-\Im z-\frac12\log |z|-\frac14\log\log |z|$ tends to infinity along its resonances. We show that the divergence can be arbitrarily slow on a subsequence, even when the Dirichlet--Neumann spectrum on $[0,1]$ is fixed to be the free one.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Consider the Schr\"odinger operator $\mathcal H_q=-\frac{d^2}{dx^2}+q$ on the half-line $\mathbb{R}_+$
+with a real compactly supported potential $q\in L^2(\R_+)$. The solution of the differential equation 
+\[
+ -\psi''+q\psi=z^2\psi
+\]
+that satisfies $\psi(x,z)=e^{izx}$ for all large $x$ is called the Jost solution of $\mathcal H_q$, and the entire function $w(z)=\psi(0,z)$ is the corresponding Jost function. Throughout the text we assume that $\mathcal H_q$ has no eigenvalues, or equivalently that $w$ has no zeros in the half-plane $\Cp=\{z:\Im z>0\}$. The zeros of $w$ in the lower half-plane $\Cmi=\{z:\Im z<0\}$ are called resonances; we denote the multiset of resonances, counted with multiplicity, by $\Res(q)$. The function $w$ has no zeros on the real line except possibly at the origin.
+
+The distribution of resonances of operators on the real line was studied by Zworski~\cite{Z} and Froese~\cite{F}; for a general account of scattering resonances, see the book~\cite{DZ} by Dyatlov and Zworski. For the half-line problem the main source is Korotyaev's paper \cite{K}.
+
+\subsection{Description of resonance sets}
+In the present paper we study the following two questions about possible resonance sets.
+
+\begin{question}\label{q:full}
+Which multisets $\Gamma$ in $\Cmi$ coincide with $\Res(q)$ for some $q$?
+\end{question}
+
+\begin{question}\label{q:incl}
+Which multisets $\Lambda$ in $\Cmi$ can be included in $\Res(q)$ for some $q$?
+\end{question}
+
+Since resonances are the zeros of the Jost function, necessary conditions for both $\Gamma$ and $\Lambda$ can be derived from the properties of Jost functions, see Korotyaev's characterization theorem~\cite[Definition~J and Theorem~1.1(i)]{K2} and Theorem~\ref{inverse} below. Let us list some of them.
+\begin{list}{\labelitemi}{\setlength{\leftmargin}{0pt}\setlength{\labelwidth}{.5em}\setlength{\itemindent}{\dimexpr\labelwidth+\labelsep\relax}}
+\item Since $q$ is real, the Jost function satisfies $w(-\ol z)=\ol{w(z)}$ for all $z\in\Cm$. Hence every resonance set is symmetric with respect to the imaginary axis: if $z\in\Res(q)$, then $-\ol z\in\Res(q)$ with the same multiplicity. In what follows we call multisets with this property symmetric.
+\item The counting function of every resonance set has the asymptotic formula~\cite{K}
+\[
+ N_q(r)=\#\{z\in\Res(q):|z|<r\}=\frac{2\ell(q)}{\pi}r+o(r),\qquad r\to\infty,
+\]
+where $\ell(q)$ is the right endpoint of the essential support of $q$.
+\item Resonances satisfy the Blaschke condition in the half-plane, 
+\begin{gather*}
+      \sum_{z\in\Res(q)}\frac{|\Im z|}{1 + |z|^2} < \infty.
+\end{gather*}
+This can be refined in the following way. For a multiset $\Lambda$ in $\Cmi$, introduce the Poisson density
+\begin{equation}\label{poisson}
+ P_\Lambda(x)=\sum_{\lambda\in\Lambda}\frac{|\Im\lambda|}{|x-\lambda|^2}
+\end{equation}
+and set
+\begin{gather*}
+      D(\Lambda)=\sup_{x\in\R}P_\Lambda(x).
+\end{gather*}
+If $\Lambda$ is separated from the real axis, then $P_\Lambda(x)$ is finite for every $x\in\R$ if and only if $\Lambda$ satisfies the Blaschke condition. Thus $D(\Lambda)<\infty$ can be viewed as a uniform Blaschke condition. 
+
+For every real compactly supported potential $q\in L^2(\R_+)$, we have $D(\Res(q))<\infty$. See Lemma~3 in the preprint~\cite{BBP} and~\cite[Lemma~6.1]{BG}.
+\item Resonances cannot lie too close to the real line. Namely, for each $q$ there is a constant $c=c(q)>0$ such that the logarithmic neighbourhood
+\begin{equation}\label{logdepth}
+ \{z\in\Cmi:-\Im z<c\log(e+|z|)\}
+\end{equation}
+of the real axis contains no resonances. Such a logarithmic strip is called a forbidden domain, see \cite{K} and \cite[Theorem~4]{BBP}. In Subsection~\ref{intro:width} we study the width of this region.
+\end{list}
+
+\medskip 
+
+The more difficult part of answering Questions~\ref{q:full} and~\ref{q:incl} is to find sufficient conditions. Korotyaev showed that resonances in any bounded domain in $\Cmi$ are free parameters~\cite{K}. He also proved that resonance sets are stable under a class of perturbations~\cite{KS}; see also \cite{MSW}, \cite{MNSW}.
+Belov and Gubkin~\cite{BG} studied Question~\ref{q:incl} and proved that for discrete sets $\Lambda$ contained in a cone
+\begin{gather*}
+      \{z\in\Cmi:-\Im z\ge C|\Re z|\},
+\end{gather*}
+the Blaschke condition is not only necessary but also sufficient for inclusion in a resonance set~\cite[Theorem~1.1]{BG}. They also obtained sufficient conditions in terms of the counting function for wider domains, e.g., of power type. The present paper is a natural continuation of this work. Our main results answer Questions~\ref{q:full} and~\ref{q:incl} stated above.
+\medskip
+
+\begin{thm}\label{full}
+Let $\Gamma$ be a nonempty symmetric discrete multiset in $\Cmi$. Then $\Gamma=\Res(q)$ for some real compactly supported potential $q\in L^2(\R_+)$ if and only if there are $\ell>0$, $\beta\in\R$ and $m\in\{0,1\}$ such that the function
+\[
+ Q(x)=P_\Gamma(x)+\frac{m}{1+x^2}-\ell
+\]
+satisfies
+\begin{align}
+ (1+x^2)^{1/2}Q(x)&\in L^2(\R),\label{one}\\
+ x\int_x^\infty Q(t)\dd t-\beta&\in L^2(\R).\label{two}
+\end{align}
+The potential is unique, $\ell=\ell(q)$, $m$ is the order of the zero of $w$ at the origin and
+\[
+ \beta=m+\frac12\int_0^\infty q(t)\dd t .
+\]
+\end{thm}
+
+
+\begin{thm}\label{incl}
+Let $\Lambda$ be a discrete multiset in $\Cmi$. There exists a real compactly supported potential $q\in L^2(\R_+)$ such that $\Lambda\subset\Res(q)$ if and only if $D(\Lambda)<\infty$ and there is $c>0$ such that $\Lambda$ is disjoint from the forbidden domain~\eqref{logdepth}. Moreover, there is an absolute constant $C$ such that for 
+\begin{equation}\label{length}
+ \ell = C\big(1+D(\Lambda)+1/c\big)
+\end{equation}
+one can choose such a potential $q$ supported on $[0, \ell]$.
+\end{thm}
+
+We remark that the necessity of both conditions of Theorem~\ref{incl} is well known, see the discussion above. We give two proofs of sufficiency in Theorem~\ref{incl}. The first explicitly constructs the additional resonances using the characterization of full resonance sets in Theorem~\ref{full}. The second develops the interpolation method of~\cite{BG}.
+
+\subsection{The width of the logarithmic strip}\label{intro:width}
+Theorem~\ref{incl} allows the length of the support interval to depend on $\Lambda$. We now fix this interval and study the width of the forbidden domain~\eqref{logdepth}.
+For the problem on the full line, Zworski~\cite{Z} related the asymptotic location of resonances to the behaviour of the potential at the endpoints of its support. Christiansen and Cunningham~\cite{CC} obtained asymptotic formulas for potentials with power singularities at the endpoints and constructed potentials with sequences of resonances along distinct logarithmic curves.
+
+On the half-line, Baranov, Belov and Poltoratski~\cite[Theorem~4]{BBP} proved that, if $\ell(q)\le1$ and $w(0)\ne0$, then there is a constant $C$ such that all resonances satisfy
+\begin{gather}
+\label{eq:BBP estimate}
+-\Im z>\tfrac12\log(|z|+2)-C.
+\end{gather}
+The logarithmic shape of this region cannot be improved. Indeed, in the example of~\cite[Remark~5]{BBP} the resonances satisfy
+\[
+ -\Im z=\log|z|+ O(1),\qquad |z|\to\infty .
+\]
+Thus the paper~\cite{BBP} leaves a gap between the constants $1/2$ and $1$ in front of the logarithm. In the present paper we show that the constant $1/2$ from~\eqref{eq:BBP estimate} is sharp.
+
+\begin{thm}\label{strip}
+If $\ell(q)\le 1$ then, for every $C > 0$, all but finitely many resonances satisfy
+\begin{gather}\label{sharp}
+      -\Im z\ge \frac{1}{2}\log |z|+\frac{1}{4}\log\log |z| + C.
+\end{gather}
+On the other hand, for every increasing unbounded function $\omega$ on $\R_+$, there is a potential with $\ell(q)=1$ and a sequence of its resonances $z_n$, $|z_n|\to\infty$, such that
+\begin{equation}\label{upper}
+ -\Im z_n < \frac{1}{2}\log |z_n|+\frac{1}{4}\log\log |z_n| + \omega(|z_n|).
+\end{equation}
+\end{thm}
+
+% In particular, choosing $\omega(t)=o(\log\log t)$ tending to infinity shows that both coefficients are sharp for one and the same potential. For an interval $[0,\ell]$ the change of variables $x=\ell t$ replaces $q$ by $\ell^2 q(\ell t)$ and $z$ by $\ell z$. Thus the two coefficients become $1/(2\ell)$ and $1/(4\ell)$.
+
+\subsection{Structure of the paper}
+In Section~\ref{jost} we recall the characterization of Jost functions and prove the lower bound in Theorem~\ref{strip}. Section~\ref{phase} is devoted to Theorem~\ref{full}. In Section~\ref{complete} we prove Theorem~\ref{incl} by adding points on a logarithmic curve. Section~\ref{interpolation} gives a second proof of the inclusion using H\"ormander's estimate. 
+In Section~\ref{examples} we modify the construction of~\cite{BBP} to prove~\eqref{upper}. Appendix~\ref{bound} treats operators with bound states.
+
+\subsection{AI disclosure}
+Our previous paper~\cite{BG} provided sufficient conditions in
+Question~\ref{q:incl} for sets $\Lambda$ contained in domains of the form
+\[
+ \{z\in\Cmi:-\Im z\ge f(|z|)\}
+\]
+for a wide range of functions $f$. At the end of August 2026 we began
+working with OpenAI's ChatGPT with the goal of obtaining a single unifying
+condition. The model suggested using H\"ormander's estimate~\cite{BO}, see
+Section~\ref{interpolation} below, instead of our initial construction. This
+made it possible to obtain sufficient conditions in such
+domains up to the maximal logarithmic strip~\eqref{logdepth}.
+Shortly after, through interactions with the same model, we obtained a proof
+of Theorem~\ref{incl}.
+
+For Theorem~\ref{full}, it was well understood that there exist sufficient
+conditions and necessary conditions in terms of $P_\Gamma$; however, there was a
+gap between them. At the beginning of September 2026 we prompted ChatGPT to
+close this gap, and it succeeded by formulating~\eqref{one} and~\eqref{two}.
+After that, it was a natural step to derive Theorem~\ref{incl} from
+Theorem~\ref{full}. This was done, again, in interaction with OpenAI's ChatGPT;
+we suggested the idea of constructing the complement of $\Lambda$ on the
+boundary of a logarithmic strip of small width.
+
+We remark that at the beginning of September GPT-5.6 Sol was the best available
+model, and the proofs that it suggested were incorrect on several occasions. The
+first accurate proofs of some steps were obtained with the arrival of
+GPT-6 Astra in the second week of September.
+
+The sharpness of the constant $1/2$ in Theorem~\ref{strip} was first obtained by
+GPT-6 Astra on September~9, 2026. The idea of examining the second term of the
+asymptotics was proposed by Anthropic's Claude Opus~5.6 during the preparation of the final version of this manuscript; it also conjectured the
+sharpness of the constant $1/4$ in front of the second term. OpenAI's GPT-6.3 Astra
+proved this conjecture and incorporated the proof into the text while working on the manuscript.
+
+In summary, the results of the present paper were obtained through interactions with various AI models, and the arguments were checked by the human authors of the paper. OpenAI's Astra 6.3 drafted this version of the manuscript. We also provide a Lean formalization of the presented results produced by Anthropic's Claude Opus~5.6, see \cite{}.
+
+% The lower estimate for the strip and the construction with isolated changes of the Dirichlet spectrum originated in a discussion with OpenAI's ChatGPT. Anthropic's Claude assisted in checking and editing an earlier argument. OpenAI's Codex assisted in revising the proofs, developing the construction with groups of consecutive eigenvalues and preparing this manuscript.
+
+\section{Jost functions and the lower bound}\label{jost}
+
+For a bounded interval $I$ we denote by $\PW(I)$ the space of functions
+\[
+ G(z)=\int_I g(t)e^{itz}\dd t,\qquad g\in L^2(I).
+\]
+We call $g$ the density of $G$. Recall that the exponential type of an entire function $F$ is the number
+\[
+ \type F=\limsup_{|z|\to\infty}\frac{\log|F(z)|}{|z|}.
+\]
+We use the following form of Korotyaev's theorem~\cite{K,K2}. The $L^2$ version, including the convention at zero, is given in~\cite[Definition~J and Theorem~1.1(i)]{K2}.
+
+\begin{knownthm}[Korotyaev, \cite{K2}]\label{inverse}
+Fix $\ell>0$. An entire function $F$ is the Jost function of a real potential $q\in L^2(\R_+)$ with $\ell(q)\le\ell$ such that $\mathcal H_q$ has no eigenvalues if and only if $F(-\ol z)=\ol{F(z)}$ for all $z\in\Cm$, the function $F$ has no zeros in $\Cp$ and no real zeros except possibly a simple zero at $0$, and there exists $b\in\R$ such that
+\begin{equation}\label{PW}
+ G(z)=z(F(z)-1)-ib\in\PW([0,2\ell]).
+\end{equation}
+The potential $q$ is uniquely determined by $F$. Moreover, $\type F=2\ell(q)$ and $2b=\int_0^\ell q(t)\dd t$.
+\end{knownthm}
+
+Let us comment on the last two assertions of the theorem. Recall that $\ell(q)$ is the right endpoint of the essential support of $q$. In~\cite{K2} the classes of potentials and of Jost functions are defined so that the right endpoint of the essential support of the density of $G$ is exactly $2\ell(q)$. Hence $\type F=2\ell(q)$ by the Paley--Wiener theorem.
+
+The formula for $b$ follows from the standard asymptotics of the Jost function, see~\cite[formula~(2.8)]{K2},
+\[
+ w(z)=1+\frac{1}{2iz}\int_0^\ell q(t)(e^{2itz}-1)\dd t+O(|z|^{-2}),\qquad |z|\to\infty,\quad \Im z\ge0 .
+\]
+Indeed, $G(iy)\to0$ as $y\to+\infty$, so that $$ib=\lim_{y\to+\infty}iy(w(iy)-1)=\frac i2\int_0^\ell q(t)\dd t.$$
+
+We will also use the following consequence of the Paley--Wiener theorem. If $G$ is entire, $G|_\R\in L^2(\R)$ and
+\begin{equation}\label{PWbound}
+ |G(z)|\le C(1+|z|)^N e^{2\ell\max(0,-\Im z)},
+\end{equation}
+then $G\in\PW([0,2\ell])$. Indeed, $e^{-i\ell z}G(z)$ has exponential type at most $\ell$. In particular, let $F$ satisfy~\eqref{PW}, and let $R$ be a rational function with all its poles cancelled by zeros of $F$ such that, for some $c\in\R$,
+\begin{equation}\label{flip}
+ R(z)=1+ic/z+O(1/z^2),\qquad |z|\to\infty .
+\end{equation}
+Then multiplication by $R$ preserves~\eqref{PW} with $b$ replaced by $b+c$. This follows from~\eqref{PWbound} and $F(x)=1+O(1/x)$ at infinity on the real axis. The type is unchanged.
+
+\begin{proof}[Proof of the lower bound~\eqref{sharp} in Theorem~\ref{strip}]
+Since $\ell(q)\le1$, Theorem~\ref{inverse} with $\ell=1$ and $F=w$ gives a number $b\in\R$ such that the function $G(z)=z(w(z)-1)-ib$ belongs to $\PW([0,2])$. Let $g$ be its density. By the Cauchy--Schwarz inequality, for $y>0$,
+\[
+ |G(x-iy)|^2
+ \le\int_0^{2}|g(t)|^2e^{ty}\dd t\int_0^{2}e^{ty}\dd t
+ \le\frac{e^{4y}}{y}\int_0^{2}|g(t)|^2e^{-(2-t)y}\dd t .
+\]
+The last integral tends to zero as $y\to+\infty$ by the dominated convergence theorem. Therefore
+\begin{equation}\label{endpoint}
+ \sup_{x\in\R}|G(x-iy)|=o(e^{2y}/\sqrt y),\qquad y\to+\infty .
+\end{equation}
+At a resonance $z=x-iy$ we have $G(z)=-z-ib$. Since $G$ is bounded on every horizontal strip, $y\to\infty$ as $|z|\to\infty$ along the resonances. Hence~\eqref{endpoint} yields
+\[
+ |z|\sqrt y\,e^{-2y}\longrightarrow0,\qquad
+ 2y-\log|z|-\tfrac12\log y\longrightarrow+\infty .
+\]
+In particular $y\ge\frac12\log|z|$ eventually, so that $\frac12\log y\ge\frac12\log\log|z|-\frac12\log2$. Hence $y-\frac12\log|z|-\frac14\log\log|z|\to+\infty$, which proves~\eqref{sharp}.
+\end{proof}
+
+\section{Full resonance sets: proof of Theorem~\ref{full}}\label{phase}
+
+\subsection{The phase on the real line}
+We first assume that $w(0)\ne0$. By Theorem~\ref{inverse} we have $w(z)=1+(G(z)+ib)/z$, where $G\in\PW([0,2\ell])$ is bounded in $\ol{\Cp}$. Hence $w(z)\to1$ as $|z|\to\infty$ in $\ol{\Cp}$. Since $w$ has no zeros in $\ol{\Cp}$, both $w$ and $1/w$ are bounded there. Let $\log w$ be the branch in $\ol{\Cp}$ tending to zero at infinity.
+
+\begin{lemma}\label{phaselemma}
+Assume that $w(0)\ne0$. Let $\ell=\ell(q)$ and $\Gamma=\Res(q)$. Then $P_\Gamma$ is bounded and
+\begin{equation}\label{arg}
+ \Im\frac{w'(x)}{w(x)}=\ell-P_\Gamma(x),\qquad x\in\R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function
+\[
+ I(z)=e^{-2i\ell z}\frac{w(z)}{w(-z)},\qquad z\in\Cmi,
+\]
+is bounded by~\eqref{PW} and has modulus one on $\R$. Thus $I$ is an inner function in $\Cmi$, and its zeros are the points of $\Gamma$. By the canonical factorization of inner functions in a half-plane, see~\cite[Chapter~II]{Garnett}, there are a constant $c$ with $|c|=1$ and a number $a\ge0$ such that
+\[
+ I(z)=c\,e^{-iaz}B(z)S(z),\qquad z\in\Cmi,
+\]
+where $B$ is the Blaschke product with zeros $\Gamma$ and $S$ is the singular inner function generated by a singular measure on $\R$. Both $I$ and $B$ extend analytically across the real axis, because $\Gamma$ has no finite accumulation points. Hence so does $S$, and therefore the singular measure is zero by~\cite[Chapter~II, Theorem~6.2]{Garnett}, that is, $S=1$. We normalize $B$ by $B(0)=1$. Since $I(0)=1$, we get $c=1$ and $I(z)=e^{-iaz}B(z)$. If $a>0$, then
+$|w(x-iy)|\le C e^{(2\ell-a)y}$ for $y>0$, which contradicts $\type w=2\ell$ when $\ell>0$. If $\ell=0$, then $q=0$, $w=1$ and $I=1$, so that $a=0$ as well.
+
+The Blaschke condition and the absence of finite accumulation points give locally uniform convergence on $\R$ of
+\begin{equation}\label{Blog}
+ \frac{B'(x)}{B(x)}
+ =\sum_{\gamma\in\Gamma}\left(\frac1{x-\gamma}-\frac1{x-\ol\gamma}\right)
+ =-2iP_\Gamma(x).
+\end{equation}
+Now we differentiate $\log I$ on the real line. Since $w(-x)=\ol{w(x)}$ for real $x$, we have $w'(-x)=-\ol{w'(x)}$, and therefore
+\[
+ \frac{I'(x)}{I(x)}=-2i\ell+\frac{w'(x)}{w(x)}+\frac{w'(-x)}{w(-x)}
+ =-2i\ell+2i\Im\frac{w'(x)}{w(x)},\qquad x\in\R .
+\]
+On the other hand, $I=B$ and hence $I'/I=-2iP_\Gamma$ by~\eqref{Blog}. Comparing the two expressions, we get~\eqref{arg}. The function $w'$ is bounded on $\R$ by~\eqref{PW}, and so is $1/w$. This proves that $P_\Gamma$ is bounded.
+\end{proof}
+
+\subsection{Necessity in Theorem~\ref{full}}
+Suppose first that $w(0)\ne0$. By Theorem~\ref{inverse} with $\ell=\ell(q)$ and $F=w$, there is $b\in\R$ such that the function $G(z)=z(w(z)-1)-ib$ belongs to $\PW([0,2\ell])$. Differentiating the identity $z(w(z)-1)=G(z)+ib$, we get
+\[
+ x w'(x)=G'(x)-(w(x)-1),\qquad x\in\R .
+\]
+Here $G'\in L^2(\R)$, because $G'$ belongs to $\PW([0,2\ell])$ together with $G$, and $w(x)-1=(G(x)+ib)/x$ is bounded and square integrable at infinity. Hence $xw'\in L^2(\R)$. By Lemma~\ref{phaselemma} we have $Q=P_\Gamma-\ell=-\Im(w'/w)$, so that $|xQ(x)|\le|xw'(x)|/|w(x)|$ and $xQ\in L^2(\R)$. Since $Q$ is bounded, this gives~\eqref{one} for $m=0$. In particular, $Q\in L^1(\R)$ by the Cauchy--Schwarz inequality.
+
+Further, $(\Im\log w)'=\Im(w'/w)=-Q$ on $\R$ and $\log w(x)\to0$ as $x\to+\infty$. Therefore
+\begin{equation}\label{D}
+ D(x):=\int_x^\infty Q(t)\dd t=\Im\log w(x).
+\end{equation}
+Since $\log w=(w-1)+O(|w-1|^2)$ and $x(w(x)-1)=G(x)+ib$, we have $x\log w(x)-ib=G(x)+O(1/|x|)$ as $|x|\to\infty$. Taking imaginary parts, we obtain $xD(x)-b=\Im G(x)+O(1/|x|)$. Since $G\in L^2(\R)$, this proves~\eqref{two} with $\beta=b$.
+
+If $w(0)=0$, apply the preceding argument to
+\begin{equation}\label{zero}
+ F_1(z)=\frac{z+i}{z}w(z).
+\end{equation}
+The zero is simple, so $F_1$ is entire and nonzero on $\ol{\Cp}$. Formula~\eqref{flip} and Theorem~\ref{inverse} show that $F_1$ is a Jost function with the same support endpoint. The extra zero at $-i$ contributes $1/(1+x^2)$ to the Poisson sum, and $b$ increases by one. This proves necessity. Note that $\Res(q)$ is infinite when $\ell(q)>0$. Indeed, for a finite set $\Gamma$ we would have $Q(x)\to-\ell$ as $|x|\to\infty$, which contradicts~\eqref{one}.
+
+\subsection{Reconstruction from the phase}
+Assume~\eqref{one} and~\eqref{two}, initially with $m=0$. We first justify the use of a Blaschke product. Write the points of $\Gamma$ as $\gamma=a-iy$ with $y>0$. By the semigroup property of the Poisson kernels,
+\[
+ \int_\R\frac{y}{(x-a)^2+y^2}\cdot\frac{\dd x}{1+x^2}=\frac{\pi(1+y)}{a^2+(1+y)^2}.
+\]
+Summing over $\gamma\in\Gamma$ by Tonelli's theorem, we get
+\begin{equation}\label{Blaschke}
+ \int_\R\frac{P_\Gamma(x)}{1+x^2}\dd x
+ =\pi\sum_{\gamma=a-iy\in\Gamma}\frac{1+y}{a^2+(1+y)^2}<\infty .
+\end{equation}
+The integral is finite because $P_\Gamma=\ell+Q$, and $Q\in L^1(\R)$ by~\eqref{one} and the Cauchy--Schwarz inequality. As $a^2+(1+y)^2\le2(1+|\gamma|^2)$, it follows that
+\[
+ \sum_{\gamma\in\Gamma}\frac{1+|\Im\gamma|}{1+|\gamma|^2}<\infty .
+\]
+Thus $\Gamma$ satisfies the Blaschke condition and has only finitely many points in every bounded set. In particular, $\Gamma$ does not accumulate at points of the real axis. Consider the Blaschke product
+\[
+ B(z)=\prod_{\gamma\in\Gamma}\frac{\ol\gamma}{\gamma}\cdot\frac{z-\gamma}{z-\ol\gamma}.
+\]
+Each factor equals one at $z=0$ and differs from one by $-2iz\Im\gamma/(\gamma(z-\ol\gamma))$. On every compact set this difference is $O(|\Im\gamma|/|\gamma|^2)$ for all sufficiently large $|\gamma|$. Hence the product converges locally uniformly away from the points $\ol\gamma$, $\gamma\in\Gamma$. In particular, $B$ is analytic in a neighbourhood of $\R$, $B(0)=1$, and~\eqref{Blog} holds.
+
+Condition~\eqref{two} implies that
+\begin{equation}\label{mass}
+ \int_\R Q(t)\dd t=0 .
+\end{equation}
+Otherwise the function $x\int_x^\infty Q(t)\dd t-\beta$ would not be square integrable near $-\infty$. Define $D$ by the integral in~\eqref{D}. It is odd since $Q$ is even and~\eqref{mass} holds. By~\eqref{two}, $D\in L^2(\R)$, and $D'=-Q\in L^2(\R)$. Let $H$ denote the Hilbert transform with Fourier multiplier $-i\operatorname{sgn}\xi$ in the convention $\wh f(\xi)=\int_\R f(x)e^{-ix\xi}\dd x$. Put
+\begin{equation}\label{logF}
+ U=-H D+iD .
+\end{equation}
+Then
+\[
+ \wh U(\xi)=i(1+\operatorname{sgn}\xi)\wh D(\xi),\qquad \xi\in\R .
+\]
+Hence $\wh U$ vanishes for $\xi<0$ and $|\wh U|\le2|\wh D|$. Since $D$ and $D'$ belong to $L^2(\R)$, the Plancherel theorem gives
+\[
+ \int_\R(1+\xi^2)|\wh U(\xi)|^2\dd\xi\le4\int_\R(1+\xi^2)|\wh D(\xi)|^2\dd\xi<\infty .
+\]
+In particular, $U\in L^2(\R)$, and $\wh U\in L^1(\R)$ by the Cauchy--Schwarz inequality. By the Fourier inversion formula,
+\[
+ U(z)=\frac1{2\pi}\int_0^\infty\wh U(\xi)e^{iz\xi}\dd\xi
+\]
+for real $z$. The right hand side is a bounded continuous function in $\ol{\Cp}$, analytic in $\Cp$, and we keep the notation $U$ for it. The function $D$ is real and odd, hence $\wh D$ is purely imaginary and $\wh U=2i\wh D$ is real on $(0,\infty)$. Therefore $U(-\ol z)=\ol{U(z)}$. Finally, $U(z)\to0$ as $|z|\to\infty$ in $\ol{\Cp}$. If $\wh U$ is smooth and compactly supported in $(0,\infty)$, this follows by integration by parts, and the general case is obtained by approximation of $\wh U$ in $L^1$. Note also that $\Im U=D$ on $\R$, since $HD$ is real.
+
+We claim that
+\begin{equation}\label{moment}
+ x U(x)-i\beta\in L^2(\R).
+\end{equation}
+Indeed, put $d(x)=D(x)-\beta x/(1+x^2)$. Then $d\in L^2(\R)$ and
+\[
+ xd(x)=\big(xD(x)-\beta\big)+\frac{\beta}{1+x^2}\in L^2(\R)
+\]
+by~\eqref{two}. Hence $d\in L^1(\R)$, and $\int_\R d=0$ since $d$ is odd. Recall that
+\[
+ Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{f(t)}{x-t}\dd t .
+\]
+Since $x/(x-t)=1+t/(x-t)$, we get $xHd-H(xd)=\pi^{-1}\int_\R d=0$. Moreover, $H(t/(1+t^2))(x)=-1/(1+x^2)$. Substituting $D=d+\beta x/(1+x^2)$ into~\eqref{logF}, we obtain
+\[
+ xU(x)-i\beta=-H(xd)(x)+ixd(x)+\beta\,\frac{x-i}{1+x^2},
+\]
+and all three terms on the right belong to $L^2(\R)$.
+
+Define $F=e^U$ on $\ol{\Cp}$. On the real line we have
+\[
+ x(F(x)-1)-i\beta=\big(xU(x)-i\beta\big)+x\big(e^{U(x)}-1-U(x)\big).
+\]
+The first term belongs to $L^2(\R)$ by~\eqref{moment}. Since $U$ is bounded, $|e^U-1-U|\le C|U|^2$, and
+\[
+ |x U^2|\le |U|\,|xU-i\beta|+|\beta|\,|U|.
+\]
+The right hand side is square integrable, because $U$ is bounded and belongs to $L^2(\R)$. Consequently $x(F(x)-1)-i\beta\in L^2(\R)$.
+
+Next we relate $F$ to the Blaschke product. Since $U(-x)=\ol{U(x)}$ and $\Im U(x)=D(x)$ for real $x$, we have $F(-x)=\ol{F(x)}$ and
+\begin{equation}\label{glue}
+ \frac{F(x)}{F(-x)}=e^{2iD(x)}=e^{2i\ell x}B(x),\qquad x\in\R .
+\end{equation}
+To prove the second equality, note that both functions equal one at $x=0$, because $D(0)=0$ by oddness and $B(0)=1$. Their logarithmic derivatives coincide. Indeed, $2iD'=-2iQ=2i\ell-2iP_\Gamma$, and the logarithmic derivative of $e^{2i\ell x}B(x)$ is $2i\ell-2iP_\Gamma$ by~\eqref{Blog}.
+
+Extend $F$ to $\Cmi$ by $F(z)=e^{2i\ell z}B(z)F(-z)$. By~\eqref{glue} the boundary values on $\R$ from above and from below agree, so Morera's theorem gives an entire function. Let us check the conditions of Theorem~\ref{inverse}. The symmetry $F(-\ol z)=\ol{F(z)}$ holds in $\ol{\Cp}$ and hence everywhere. The function $F=e^U$ has no zeros in $\ol{\Cp}$, and the zeros of $F$ in $\Cmi$ are exactly the points of $\Gamma$, counted with multiplicities. Since $F$ is bounded in $\ol{\Cp}$ and $|B|\le1$ in $\Cmi$, we have $|F(z)|\le C e^{2\ell\max(0,-\Im z)}$. Hence the function $G(z)=z(F(z)-1)-i\beta$ satisfies~\eqref{PWbound} with $N=1$, and $G\in L^2(\R)$ as shown above. Thus $G\in\PW([0,2\ell])$. By Theorem~\ref{inverse}, $F$ is the Jost function of a potential $q$ with $\ell(q)\le\ell$, and $\Res(q)=\Gamma$.
+
+If $m=1$, apply the construction to $\Gamma$ with one extra copy of $-i$ and multiply the resulting function by $z/(z+i)$. This cancels exactly one copy of $-i$ and produces a simple zero at zero. By~\eqref{flip} the product satisfies~\eqref{PW} with $b=\beta-1$, so it is the required Jost function by Theorem~\ref{inverse}.
+
+It remains to prove the uniqueness. The number $\ell$ is determined by $\Gamma$ and~\eqref{one}, since a nonzero constant does not belong to $L^2(\R)$. Then~\eqref{mass} determines $m$, and~\eqref{two} determines $\beta$. Comparing with the necessity part, we see that every potential $q$ with $\Res(q)=\Gamma$ satisfies $\ell(q)=\ell$, the order of the zero of $w$ at the origin is $m$, and $\beta=m+\frac12\int_0^\infty q(t)\dd t$. Let $w_1$ and $w_2$ be the Jost functions of two such potentials. If $m=0$, then $\Im\log w_1=\Im\log w_2$ on $\R$ by~\eqref{D}. Hence the quotient $w_1/w_2$ is positive on $\R$. It is also bounded in $\ol{\Cp}$ and tends to one at infinity there. By the Schwarz reflection principle and Liouville's theorem, $w_1/w_2=1$. If $m=1$, apply the same argument to the functions~\eqref{zero}. Theorem~\ref{inverse} gives uniqueness of $q$, completing the proof of Theorem~\ref{full}.
+
+\begin{corol}\label{suff}
+Let $\Gamma$ be symmetric. Assume that there are $\ell>0$ and $\beta\in\R$ such that $Q=P_\Gamma-\ell\in L^1(\R)\cap L^2(\R)$ and
+\begin{equation}\label{simple}
+ \int_\R Q=0,\qquad x^2Q(x)-\beta\in L^2(\R).
+\end{equation}
+Then $\Gamma=\Res(q)$ with $\ell(q)=\ell$ and $w(0)\ne0$.
+\end{corol}
+\begin{proof}
+Put $r(x)=x^2Q(x)-\beta$. Dividing $Q+r+\beta$ by $\sqrt{1+x^2}$ gives~\eqref{one}. For $x>0$,
+\[
+ x\int_x^\infty Q(t)\dd t-\beta=\int_1^\infty r(sx)\frac{\dd s}{s^2}.
+\]
+The right hand side has $L^2(0,\infty)$ norm at most $\frac23\|r\|_2$ by Minkowski's inequality. The left hand side is even, since $Q$ is even and $\int_\R Q=0$. This gives~\eqref{two}.
+\end{proof}
+
+\section{Completion of a prescribed multiset}\label{complete}
+
+We start with the necessity in Theorem~\ref{incl}. Let $\Lambda\subset\Res(q)$. Then $P_\Lambda\le P_{\Res(q)}$, and the latter function is bounded by Lemma~\ref{phaselemma}. If $w(0)=0$, the lemma is applied to the function~\eqref{zero}. Hence $D(\Lambda)<\infty$. Further, put $\ell=\ell(q)$. The potential $\ell^2q(\ell t)$ is supported on $[0,1]$, and its resonances are the points $\ell z$, $z\in\Res(q)$. Applying~\eqref{sharp} to it, we see that all but finitely many resonances of $q$ satisfy $-\Im z\ge(2\ell)^{-1}\log|\ell z|$. Therefore all but finitely many points of $\Res(q)$ lie outside the region~\eqref{logdepth} with $c=1/(4\ell)$. The remaining finitely many points lie in $\Cmi$, so they are also outside~\eqref{logdepth} after decreasing $c$.
+
+For sufficiency, replace $\Lambda$ by the union of $\Lambda$ and $-\ol\Lambda$, taking the larger multiplicity at each point. This at most doubles $D(\Lambda)$ and preserves disjointness from the region~\eqref{logdepth}.
+
+The plan of the proof is as follows. We choose a curve of logarithmic shape lying above $\Lambda$ and find a positive density $\rho$ on it such that the Poisson kernels of the points of the curve, integrated against $\rho$, give $\ell-P_\Lambda$ on $\R$. We then replace the density by unit masses at suitable points of the curve. The resulting error will satisfy~\eqref{simple}.
+
+\subsection{A change of variable}
+Put
+\[
+ \eps=\min(c/20,1/4),\qquad
+ \phi(\zeta)=\zeta-2i\eps\log(e+i\zeta),\qquad \Im\zeta\le0,
+\]
+using the principal branch. Write $\phi(t)=a(t)-ih(t)$ for real $t$, so
+\begin{equation}\label{curve}
+ a(t)=t+2\eps\arctan(t/e),\qquad h(t)=\eps\log(e^2+t^2).
+\end{equation}
+The function $a$ is an increasing bijection of $\R$, so the curve $\phi(\R)$ is the graph of a negative function over the real axis. We claim that $\phi$ maps $\Cmi$ conformally onto the domain lying below this graph. Indeed, $\phi'(\zeta)=1+2\eps/(e+i\zeta)$ and $|e+i\zeta|\ge e$ for $\Im\zeta\le0$, so that $|\phi'-1|\le2\eps/e<1/2$. Integrating along segments, we get
+\[
+ \tfrac12|\zeta_1-\zeta_2|\le|\phi(\zeta_1)-\phi(\zeta_2)|\le\tfrac32|\zeta_1-\zeta_2|,\qquad \Im\zeta_1\le0,\quad\Im\zeta_2\le0 .
+\]
+In particular, $\phi$ is injective, and $\phi(\Cmi)$ is an open connected set disjoint from $\phi(\R)$. By the same inequality, $\phi(\Cmi)$ is relatively closed in $\Cm\setminus\phi(\R)$. Hence it is one of the two components of $\Cm\setminus\phi(\R)$. It is the lower one, since $\phi(-iY)=-i(Y+2\eps\log(e+Y))$ for $Y>0$.
+
+Let $\lambda=\alpha-iy\in\Lambda$, and let $t$ be the real point with $a(t)=\alpha$. Then $|t-\alpha|=2\eps|\arctan(t/e)|\le\pi\eps<1$, and therefore
+\[
+ h(t)\le\eps\log\big(e^2+(|\lambda|+1)^2\big)\le4\eps\log(e+|\lambda|)\le y/5 .
+\]
+Here we used that $\eps\le c/20$ and that $y\ge c\log(e+|\lambda|)$, because $\lambda$ lies outside the region~\eqref{logdepth}. Thus all points of $\Lambda$ lie below the graph. Write $\lambda=\phi(b-iv)$ with $v>0$ and let $W=\phi^{-1}(\Lambda)$. Taking the real and imaginary parts of $\phi(b-iv)=b-iv-2i\eps\log(e+v+ib)$, we get
+\[
+ \alpha=b+2\eps\arg(e+v+ib),\qquad y=v+2\eps\log|e+v+ib| .
+\]
+We claim that
+\begin{equation}\label{pre}
+ |b-\alpha|\le\pi\eps,\qquad y/2\le v\le y,\qquad v\ge4h(b).
+\end{equation}
+The first inequality holds because $|\arg(e+v+ib)|<\pi/2$. Further, $v\le y\le|\lambda|$ and $|b|\le|\alpha|+\pi\eps\le|\lambda|+1$, so that $|e+v+ib|\le(e+|\lambda|)^2$. Hence
+\[
+ y-v=2\eps\log|e+v+ib|\le4\eps\log(e+|\lambda|)\le y/5,\qquad
+ h(b)\le\eps\log\big(e^2+(|\lambda|+1)^2\big)\le y/5 .
+\]
+Thus $v\ge4y/5$ and $h(b)\le y/5\le v/4$, which proves~\eqref{pre}. Note that $\eps\le h(b)/2\le v/8$, since $h\ge2\eps$.
+
+Now we compare the Poisson kernels of the points $b-iv$ and $\lambda=\alpha-iy$. For real $t$,
+\[
+ (t-\alpha)^2+y^2\le2(t-b)^2+2\pi^2\eps^2+y^2
+ \le2(t-b)^2+\Big(\frac{\pi^2}{32}+\frac{25}{16}\Big)v^2\le2\big((t-b)^2+v^2\big).
+\]
+Since $v\le y$, this gives $v/((t-b)^2+v^2)\le2y/((t-\alpha)^2+y^2)$. Summing over $\Lambda$, we get $P_W\le2P_\Lambda$.
+
+For $x\in\R$ put
+\[
+ K_x(t)=\frac{h(t)}{(x-a(t))^2+h(t)^2}.
+\]
+Consider the function
+\[
+ k_x(\zeta)=\Im\frac1{\phi(\zeta)-x}=\frac{-\Im\phi(\zeta)}{|x-\phi(\zeta)|^2},\qquad \Im\zeta\le0 .
+\]
+It is harmonic in $\Cmi$ and continuous in the closed half-plane, and $k_x(t)=K_x(t)$ for real $t$. Since $-\Im\phi(\zeta)=-\Im\zeta+2\eps\log|e+i\zeta|\ge2\eps$, we have $0<k_x\le1/(2\eps)$. Hence $k_x$ is the Poisson integral of its boundary values. At the point $\zeta=b-iv$, where $\phi(\zeta)=\lambda$, this is the first identity in
+\begin{equation}\label{bal}
+ \frac{y}{|x-\lambda|^2}
+ =\frac1\pi\int_\R K_x(t)\frac{v}{(t-b)^2+v^2}\dd t,\qquad
+ \int_\R K_x(t)\dd t=\pi .
+\end{equation}
+For the second identity apply the same formula at $\zeta=-iY$, multiply by $Y$ and let $Y\to\infty$. The left hand side after multiplication tends to one since $\phi(-iY)=-i(Y+2\eps\log(e+Y))$. On the right use monotone convergence. Now define the density
+\[
+ \rho(t)=\frac{\ell-P_W(t)}{\pi},\qquad t\in\R .
+\]
+Summing the first identity in~\eqref{bal} over $\lambda\in\Lambda$ and using the second one, we obtain
+\begin{equation}\label{continuous}
+ \int_\R K_x(t)\rho(t)\dd t=\ell-P_\Lambda(x).
+\end{equation}
+The set $W$ is symmetric with respect to the imaginary axis together with $\Lambda$, because $\phi(-\ol\zeta)=-\ol{\phi(\zeta)}$. Hence $\rho$ is even. Since $0\le P_W\le2D(\Lambda)$, we have $\ell/2\le\pi\rho\le\ell$ as soon as $\ell\ge4D(\Lambda)$.
+
+\subsection{Analytic continuation of the density}
+In this subsection $C$ denotes absolute constants. Fix a sufficiently small absolute constant $\delta>0$ and put
+\[
+ \Omega=\{t+iu:|u|<2\delta h(t)\}.
+\]
+The functions $a$ and $h$ extend analytically to $\Omega$ by the formulas
+\[
+ a(z)=z-i\eps\big(\log(e+iz)-\log(e-iz)\big),\qquad
+ h(z)=\eps\big(\log(e+iz)+\log(e-iz)\big),
+\]
+with the principal branches of the logarithms. Accordingly, we put
+\[
+ K_x(z)=\frac{h(z)}{(x-a(z))^2+h(z)^2},\qquad
+ \rho(z)=\frac1\pi\Big(\ell-\sum_{b-iv\in W}\frac{v}{(z-b)^2+v^2}\Big).
+\]
+We claim that these functions are analytic in $\Omega$ and that there is an absolute constant $C_0$ such that for $z=t+iu\in\Omega$ and all $\ell\ge C_0D(\Lambda)$,
+\begin{gather}
+ \Re\rho(z)\ge\ell/(2\pi),\qquad |\rho(z)|\le C\ell,\label{rhobd}\\
+ |K_x(z)|\le C K_x(t).\label{kernelbd}
+\end{gather}
+Let $z=t+iu\in\Omega$. Since $|u|\le2\delta h(t)$ and $h(t)\le(e^2+t^2)^{1/2}$, on the vertical segment from $t$ to $z$ we have $|e\pm iz|\asymp (e^2+t^2)^{1/2}$ if $\delta$ is small. In particular, the segment avoids the branch cuts, so $a$ and $h$ are analytic in $\Omega$. Their derivatives
+\[
+ a'(z)=1+\frac{2\eps e}{e^2+z^2},\qquad h'(z)=\frac{2\eps z}{e^2+z^2}
+\]
+are uniformly bounded there. Thus
+\[
+ |a(z)-a(t)|+|h(z)-h(t)|\le C|u|\le C\delta h(t).
+\]
+To prove~\eqref{kernelbd}, write $(x-a)^2+h^2=(x-a+ih)(x-a-ih)$. Since $|x-a(t)\pm ih(t)|\ge h(t)$, the previous estimate gives
+\[
+ |x-a(z)\pm ih(z)|\ge(1-C\delta)|x-a(t)\pm ih(t)|,\qquad |h(z)|\le(1+C\delta)h(t).
+\]
+For small $\delta$ this shows that the denominator of $K_x(z)$ does not vanish in $\Omega$ and that~\eqref{kernelbd} holds.
+
+Now let $b-iv\in W$. Since $|h'|\le\eps/e$ on $\R$ and $v\ge4h(b)$ by~\eqref{pre}, we have
+\[
+ h(t)\le h(b)+(\eps/e)|t-b|\le v/4+(\eps/e)|t-b|.
+\]
+Hence $|z-t|=|u|\le2\delta h(t)\le2\delta|t-b\pm iv|$, and therefore $|z-b\pm iv|\asymp |t-b\pm iv|$. It follows that
+\[
+ \Big|\frac{v}{(z-b)^2+v^2}\Big|\le C\frac{v}{(t-b)^2+v^2}.
+\]
+Consequently the series in the definition of $\rho(z)$ converges locally uniformly in $\Omega$, and its sum is bounded in modulus by $CP_W(t)\le CD(\Lambda)$. Thus $|\pi\rho(z)-\ell|\le CD(\Lambda)$, which gives~\eqref{rhobd} for $\ell\ge C_0D(\Lambda)$ with a suitable absolute constant $C_0$.
+
+\subsection{Replacement by unit masses}
+From now on $\ell\ge C_0D(\Lambda)$, and $C$ may depend on $\Lambda$, $c$ and $\ell$ but not on $x$ and $t$. Define
+\[
+ T(z)=\int_0^z\rho(\zeta)\dd\zeta,\qquad t_n=T^{-1}(n),\quad n\in\Z,
+\]
+where the inverse is taken on $\R$. The primitive exists since $\Omega$ is simply connected. On the real line $T'=\rho\ge\ell/(2\pi)>0$ by~\eqref{rhobd}, so $T$ is an increasing bijection of $\R$. It is odd because $\rho$ is even, hence $t_{-n}=-t_n$. Set
+\[
+ \Gamma=\Lambda\sqcup\{\phi(t_n):n\in\Z\},\qquad Q=P_\Gamma-\ell .
+\]
+The new points $\phi(t_n)=a(t_n)-ih(t_n)$ are distinct and lie on the curve $\phi(\R)$, hence they do not belong to $\Lambda$. They are symmetric with respect to the imaginary axis, since $\phi(-t)=-\ol{\phi(t)}$. The Poisson kernel of the point $\phi(t_n)$ at $x\in\R$ equals $K_x(t_n)$, so that $P_\Gamma(x)=P_\Lambda(x)+\sum_{n}K_x(t_n)$. Together with~\eqref{continuous} this gives
+\begin{equation}\label{difference}
+ Q(x)=\sum_{n\in\Z}K_x(t_n)-\int_\R K_x(t)\rho(t)\dd t .
+\end{equation}
+
+\begin{lemma}\label{measure}
+If $2\ell\delta\eps>3$, then there exists a complex measure $\nu$ on the two curves $\gamma_\pm(t)=t\pm i\delta h(t)$ such that
+\begin{equation}\label{measureidentity}
+ Q(x)=\int K_x(z)\dd\nu(z),\qquad
+ \int\dd\nu=0,\qquad \int(1+|z|^2)\dd|\nu|(z)<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We apply the Poisson summation formula. For fixed $x$, the continuous function $f_x(s)=K_x(T^{-1}(s))$ is $O_x(\log(2+|s|)/(1+s^2))$ on $\R$. Indeed, $K_x(t)\le C_xh(t)/(1+t^2)$, and $|T^{-1}(s)|\ge\pi|s|/\ell$ because $\pi\rho\le\ell$. Hence its periodization $\sum_{n\in\Z}f_x(s+n)$ converges uniformly on $[0,1]$. The Fourier coefficients of the periodization, taken with the plus sign, are
+\[
+ c_j=\int_\R f_x(s)e^{2\pi i js}\dd s=\int_\R K_x(t)\rho(t)e^{2\pi i jT(t)}\dd t,\qquad j\in\Z .
+\]
+In particular, $c_0$ is the integral in~\eqref{difference}. For $j>0$ we move the path of integration to $\gamma_+$, and for $j<0$ to $\gamma_-$. Both curves are oriented from left to right. To justify the deformation, note that
+\[
+ \Im T(t+iu)=\int_0^u\Re\rho(t+iv)\dd v
+\]
+has the sign of $u$ and modulus at least $\ell|u|/(2\pi)$ by~\eqref{rhobd}. Thus the exponential is bounded by one throughout the deformation. By~\eqref{kernelbd} the integrals over vertical segments at $\pm R$ are $O_x(\ell h(R)^2/R^2)$ as $R\to\infty$.
+
+Define the measure $\nu$ on the curve $\gamma_+$ by
+\[
+ \dd\nu(z)=\rho(z)\sum_{j>0}e^{2\pi i j T(z)}\dd z ,
+\]
+and on the curve $\gamma_-$ by the same formula with the sum taken over $j<0$.
+Let $z=t+i\delta h(t)\in\gamma_+$ and $j>0$. By the estimate of $\Im T$ above, $\Im T(z)\ge\ell\delta h(t)/(2\pi)$, and hence $|e^{2\pi ijT(z)}|=e^{-2\pi j\Im T(z)}\le e^{-j\ell\delta h(t)}$. In the same way, $|e^{2\pi ijT(z)}|\le e^{-|j|\ell\delta h(t)}$ for $z=t-i\delta h(t)\in\gamma_-$ and $j<0$. Since $\ell\delta h(t)\ge2\ell\delta\eps>3$, the geometric series converges. Using $|\rho(z)|\le C\ell$, we see that the total variation of $\nu$ on either curve is bounded by
+\[
+ C\ell e^{-\ell\delta h(t)}\dd t=C\ell(e^2+t^2)^{-\ell\delta\eps}\dd t .
+\]
+As $2\ell\delta\eps>3$, the function $(1+t^2)(e^2+t^2)^{-\ell\delta\eps}$ is integrable, which gives the moment estimate in~\eqref{measureidentity}. Each summand in the definition of $\nu$ integrates to zero, being the differential of $e^{2\pi i jT(z)}/(2\pi i j)$, which tends to zero at both ends of the path. Hence $\int\dd\nu=0$. By the same estimates and~\eqref{kernelbd}, $\sum_{j\ne0}|c_j|<\infty$. Therefore the Fourier series of the periodization converges to it, and at the point $s=0$ we get
+\[
+ \sum_{n\in\Z}K_x(t_n)=\sum_{n\in\Z}f_x(n)=\sum_{j\in\Z}c_j=c_0+\int K_x(z)\dd\nu(z).
+\]
+By~\eqref{difference} this is the first identity in~\eqref{measureidentity}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{incl}]
+For real $t$ we have
+\[
+ \int_\R K_x(t)\dd x=\pi,\qquad \int_\R K_x(t)^2\dd x=\frac{\pi}{2h(t)}.
+\]
+Hence, by~\eqref{kernelbd}, $\|K_\cdot(z)\|_1\le C$ and $\|K_\cdot(z)\|_2\le C h(t)^{-1/2}$ for $z=t\pm i\delta h(t)$, where the norms are taken with respect to $x$. Moreover,
+\[
+ \int_\R K_x(z)\dd x=\pi .
+\]
+This holds first for real $z$ by the elementary Poisson integral and then throughout $\Omega$ by analytic continuation, justified by~\eqref{kernelbd} locally uniformly in $z$. Consequently, by~\eqref{measureidentity} and Minkowski's integral inequality, $Q\in L^1(\R)\cap L^2(\R)$. By Fubini's theorem, $\int_\R Q=\pi\int\dd\nu=0$.
+
+For the second condition in~\eqref{simple} use
+\[
+ x^2K_x(z)-h(z)
+ =\big[2a(z)(x-a(z))+a(z)^2-h(z)^2\big]K_x(z).
+\]
+The $L^2(\dd x)$ norm of $(x-a(z))K_x(z)$ is at most $C\sqrt{h(t)}$ by~\eqref{kernelbd} and the estimate on $a(z)-a(t)$. Hence the right hand side has norm at most $C(1+t^2)$, since $h(t)\ge2\eps$. Integration against $\nu$ gives $x^2Q-\beta\in L^2$ with $\beta=\int h(z)\dd\nu(z)$. This constant is real. Otherwise the imaginary part of $x^2Q-\beta$ would be a nonzero constant, which does not belong to $L^2(\R)$. By Corollary~\ref{suff}, $\Gamma=\Res(q)$ with $\ell(q)=\ell$ and $w(0)\ne0$ whenever $\ell\ge C_0D(\Lambda)$ and $2\ell\delta\eps>3$. Recall that $1/\eps=\max(20/c,4)$ and that the symmetrization at most doubled $D(\Lambda)$. Hence both conditions follow from~\eqref{length} with a suitable absolute constant $C$.
+\end{proof}
+
+\section{An interpolation proof of the inclusion}\label{interpolation}
+
+We give another proof of the sufficiency of the conditions of Theorem~\ref{incl} for inclusion. It does not locate the extra resonances. The interpolation idea comes from~\cite[Corollary~2.2]{BG}. We use a logarithmic weight to impose the multiplicities without any separation assumption on the points.
+
+As before, take $\Lambda$ symmetric. Let $\sigma>0$ be a large parameter. We seek an entire function $g$ of exponential type at most $\tau$, where $\tau$ does not depend on $\sigma$, such that $\|g\|_{L^2(\R)}\to0$ as $\sigma\to+\infty$ and
+\begin{equation}\label{target}
+ g(0)=0,\qquad g(z)=z e^{-i\sigma z}\quad\text{on }\Lambda ,
+\end{equation}
+where equality at a point of multiplicity $k$ means equality of the Taylor coefficients of orders $0,\ldots,k-1$. Given such a function, $F(z)=1-e^{i\sigma z}g(z)/z$ is entire and vanishes on $\Lambda$ with the required multiplicities. Moreover, for large $\sigma$ it is close to one in $\ol{\Cp}$, so that Theorem~\ref{inverse} applies to it. The details are given at the end of the section.
+
+To impose the condition at zero, we shift the plane by $-i$ and work first with
+\[
+ V=(\Lambda-i)\sqcup\{-i\}.
+\]
+Since $\Lambda$ lies outside the region~\eqref{logdepth}, every point $\alpha-iy\in\Lambda$ satisfies $y\ge c$. Hence the Poisson kernel of the shifted point $\alpha-i(y+1)$ is at most $1+1/c$ times that of $\alpha-iy$, and
+\[
+ P_V(x)\le(1+1/c)P_\Lambda(x)+\frac1{1+x^2},\qquad D(V)\le(1+1/c)D(\Lambda)+1<\infty .
+\]
+In particular, $V$ satisfies the Blaschke condition. Let
+\[
+ B(z)=\prod_{\mu\in V}\frac{\ol\mu}{\mu}\cdot\frac{z-\mu}{z-\ol\mu}
+\]
+be the Blaschke product in $\Cmi$ with zeros $V$. As in Section~\ref{phase}, it is analytic in the half-plane $\{\Im z<1\}$, we have $|B|=1$ on $\R$, and $B'/B=-2iP_V$ on $\R$.
+
+\subsection{The weight}
+For $z=x-is$ define
+\[
+ \Psi(z)=2\sqrt{1+s^2}+
+ \begin{cases}
+  2\log|B(z)|+As,&s>0,\\
+  0,&s\le0,
+ \end{cases}
+ \qquad A=4D(V).
+\]
+Let us estimate the Laplacian of $\Psi$ in the sense of distributions. We have $\Delta\big(2\sqrt{1+s^2}\big)=2(1+s^2)^{-3/2}$. The second summand in the definition of $\Psi$ is continuous in $\Cm$, because $|B|=1$ on $\R$. In the half-plane $s>0$ it is subharmonic, since $\log|B|$ is subharmonic and $As$ is harmonic, and in the half-plane $s<0$ it vanishes. On the line $s=0$ its derivative in $s$ has a jump. Since $B'/B=-2iP_V$ on $\R$, we have
+\[
+ \frac{\partial}{\partial s}\,2\log|B(x-is)|\Big|_{s=0}=-4P_V(x),
+\]
+so the jump equals $A-4P_V(x)\ge0$ by the choice of $A$. Therefore the Laplacian of the second summand is a nonnegative measure, and
+\begin{equation}\label{laplacian}
+ \Delta\Psi\ge 2(1+s^2)^{-3/2}.
+\end{equation}
+
+In this section we put $h(x)=\eps\log(e^2+x^2)$ with a new constant $\eps>0$, chosen so small that $y\ge4h(b)$ for $b-iy\in\Lambda$ and $|h'|\le1/4$. By $c_\eps$, $c'_\eps$ and $C_\eps$ we denote positive constants depending only on $\eps$. Let $\eta$ be a smooth function equal to zero on $(-\infty,1]$ and one on $[2,\infty)$, with values in $[0,1]$. Put
+\[
+ \chi(x-is)=\eta((s-1)/h(x)).
+\]
+Thus $\chi=0$ for $s\le1+h(x)$, in particular in a neighbourhood of the point $-i$, and $\chi=1$ for $s\ge1+2h(x)$. If $b-iy\in\Lambda$, then $y+1\ge1+4h(b)$, hence $\chi=1$ in a neighbourhood of every point of $\Lambda-i$. The first derivatives of $\chi$ are bounded. On their support, $h(x)\le s-1\le2h(x)$ and
+\begin{equation}\label{logbound}
+ -\log|B(x-is)|\le C s D(V).
+\end{equation}
+To verify this, let $b-iv\in V$. If $|x-b|\ge h(x)$, then $|x-b|\ge c_\eps s$, because $s\le1+2h(x)$ and $h\ge2\eps$. This gives
+\begin{gather*}
+      (x-b)^2+(s-v)^2\ge c'_\eps((x-b)^2+v^2)
+\end{gather*}
+by the triangle inequality. Otherwise $|x-b|<h(x)$. Then either $v=1$ or $v\ge1+4h(b)$. In the second case $v\ge1+3h(x)$, because $|h'|\le1/4$ gives
+\begin{gather*}
+      h(b)\ge h(x)-|x-b|/4\ge3h(x)/4.
+\end{gather*}
+In both cases $|s-v|\ge c_\eps v$. The modulus of the factor of $B$ at the point $b-iv$ is the square root of $((x-b)^2+(s-v)^2)/((x-b)^2+(s+v)^2)$. Hence the contribution of this factor to $-\log|B|$ equals
+\[
+ \frac12\log\left(1+\frac{4sv}{(x-b)^2+(s-v)^2}\right)
+ \le C_\eps\frac{sv}{(x-b)^2+v^2}.
+\]
+Summing proves~\eqref{logbound}.
+
+\subsection{Solution of the interpolation problem}
+Put $p_\sigma(z)=(z+i)e^{-i\sigma(z+i)}$, so that $p_\sigma(z-i)=ze^{-i\sigma z}$. In terms of the function $f(z)=g(z+i)$, problem~\eqref{target} reads as follows: $f(-i)=0$ and $f=p_\sigma$ on $\Lambda-i$. The function $\chi p_\sigma$ has these two properties, but it is not analytic. We correct it by a solution of a $\db$-equation.
+
+We use H\"ormander's $L^2$ estimate for the $\db$-equation in the plane in the following form, see~\cite[Appendix, formula~(8)]{BO}. Let $\dd m_2$ denote planar Lebesgue measure. If $\Psi$ is subharmonic in $\Cm$ and $\Delta\Psi\ge\kappa$ for a positive continuous function $\kappa$, then the equation $\db u=v$ has a solution satisfying
+\[
+ \int_\Cm |u|^2e^{-\Psi}\dd m_2\le C\int_\Cm |v|^2\kappa^{-1}e^{-\Psi}\dd m_2
+\]
+with an absolute constant $C$, provided that the right hand side is finite. By~\eqref{laplacian} we may take $\kappa=2(1+s^2)^{-3/2}$. Hence there is a solution of $\db u=p_\sigma\db\chi$ satisfying
+\[
+ \int_\Cm |u|^2e^{-\Psi}\dd m_2
+ \le C\int_\Cm |p_\sigma\db\chi|^2(1+s^2)^{3/2}e^{-\Psi}\dd m_2
+ =o(1),\qquad \sigma\to+\infty .
+\]
+Let us prove that the right hand side is $o(1)$. The integrand vanishes outside the transition region $h(x)\le s-1\le2h(x)$. In this region $|p_\sigma(z)|=|z+i|e^{-\sigma(s-1)}\le |z+i|e^{-\sigma h(x)}$, and $e^{-\Psi}\le|B|^{-2}\le e^{Cs}$ by~\eqref{logbound}. Since $s\le1+2h(x)$ there, the integrand is at most 
+\begin{gather*}
+C(1+x^2)^{C}(e^2+x^2)^{-2\sigma\eps}      
+\end{gather*}
+with constants independent of $\sigma$, and the vertical sections of the region have length $h(x)$. Hence the integral is finite for large $\sigma$ and tends to zero as $\sigma\to+\infty$ by the dominated convergence theorem. The estimate applies to the logarithmic singularities by regularizing $\Psi$ with radial mollifiers of radius at most one. The lower bound in~\eqref{laplacian} is preserved up to a constant. The regularized weights decrease to $\Psi$, so weak compactness on compact sets followed by monotone convergence gives the asserted estimate.
+
+Since $\chi$ is locally constant near $V$, the function $u$ is analytic there. Near a point $\mu\in V$ of multiplicity $k$ we have $e^{-\Psi(z)}\asymp|z-\mu|^{-2k}$. As $|u|^2e^{-\Psi}$ is locally integrable, $u$ vanishes at $\mu$ to order at least $k$. Thus $f=\chi p_\sigma-u$ is entire, coincides with $p_\sigma$ on $\Lambda-i$ with the required multiplicities, and vanishes at $-i$. Recall that $u$, and hence $f$, depends on the parameter $\sigma$. Fix a number $\tau>(A+2)/2$, which does not depend on $\sigma$. From now on $o(1)$ denotes a quantity that tends to zero as $\sigma\to+\infty$ uniformly in all other variables. We have
+\[
+ \int_\Cm |f(x-is)|^2e^{-2\tau|s|}\dd m_2=o(1),\qquad \sigma\to+\infty .
+\]
+For $u$ this follows from $\Psi\le 2+(A+2)|s|$, which holds because $\log|B|\le0$ in $\Cmi$. For $\chi p_\sigma$ integrate $|z+i|^2e^{-2\sigma(s-1)}$ over $s\ge1+h(x)$. The mean value inequality on unit disks now gives $|f(x-is)|\le o(1)e^{\tau|s|}$ uniformly in $x,s$. Integrating the same inequality for $|f|^2$ along $\Im z=-1$ gives $\|f(\cdot-i)\|_2=o(1)$.
+
+Take $g(z)=f(z-i)$. Then $g$ satisfies~\eqref{target}, it is an entire function of exponential type at most $\tau$, and $\|g\|_{L^2(\R)}=o(1)$. In other words, $g\in\PW([-\tau,\tau])$ with norm tending to zero. The function $ze^{-i\sigma z}$ and the set $\Lambda$ are invariant under the transformation $g(z)\mapsto-\ol{g(-\ol z)}$. Hence we may replace $g$ by $(g(z)-\ol{g(-\ol z)})/2$. This keeps all the properties above and gives $g(-\ol z)=-\ol{g(z)}$. Set
+\[
+ F(z)=1-e^{i\sigma z}g(z)/z .
+\]
+This is entire and $F(-\ol z)=\ol{F(z)}$. For $|z|\le1$ the quotient $g(z)/z$ is uniformly small by the maximum principle. For $\Im z\ge0$, $|z|\ge1$, use $|g(z)|\le o(1)e^{\tau\Im z}$ and $\sigma>\tau$. Hence $|F-1|<1$ throughout $\ol{\Cp}$ for large $\sigma$, so that $F$ has no zeros there. Further, the function $z(F(z)-1)=-e^{i\sigma z}g(z)$ belongs to $\PW([\sigma-\tau,\sigma+\tau])$. Thus the conditions of Theorem~\ref{inverse} hold with $\ell=(\sigma+\tau)/2$ and $b=0$, and $F$ is the Jost function of a potential $q$. By~\eqref{target}, $F$ vanishes on $\Lambda$ with the required multiplicities, that is, $\Lambda\subset\Res(q)$.
+
+\section{Resonances close to the logarithmic strip}\label{examples}
+
+\subsection{Perturbations of the Dirichlet spectrum}\label{perturb}
+Let $\ell(q)\le1$ and let $u(x,z)$ be the solution of $-u''+qu=z^2u$ with $u(0,z)=0$, $u'(0,z)=1$. The Wronskian $u\psi'-u'\psi$ of the solutions $u$ and $\psi$ does not depend on $x$. At $x=0$ it equals $-\psi(0,z)=-w(z)$. Since $\ell(q)\le1$, we have $\psi(1,z)=e^{iz}$ and $\psi'(1,z)=ize^{iz}$, so at $x=1$ the Wronskian equals $e^{iz}(izu(1,z)-u'(1,z))$. Equating the two values and multiplying by $-ie^{-iz}$, we obtain
+\begin{equation}\label{E}
+ E_q(z)=z u(1,z)+i u'(1,z)=i e^{-iz}w(z).
+\end{equation}
+In particular, the resonances of $q$ are the zeros of $E_q$ in $\Cmi$. Denote by $\sigma_{\DD}$ and $\sigma_{\DN}$ the spectra on $[0,1]$ for the boundary conditions $u(0)=u(1)=0$ and $u(0)=u'(1)=0$, respectively. For $q=0$ these are the sets $\{\pi^2k^2:k\ge1\}$ and $\{\pi^2(k-\frac12)^2:k\ge1\}$.
+
+In~\cite{BBP} the results are stated for the zeros of $E_q$ under the assumption that both spectra are positive. This assumption holds if $\calH_q$ has no eigenvalues and $w(0)\ne0$, and in this form we quoted~\cite[Theorem~4]{BBP} in the introduction.
+
+We shall perturb $\sigma_{\DD}$ and keep $\sigma_{\DN}$ the same as for $q=0$. Choose a nonempty finite or infinite sequence of distinct points $a_j\in\pi\N$ in increasing order and positive numbers $d_j$ such that
+\begin{equation}\label{small}
+ \sum_j d_j^2<\infty,\qquad 2\sum_j d_j/a_j<1.
+\end{equation}
+Set
+\begin{equation}\label{S}
+ S(z)=\sum_j\frac{2d_j}{z^2-a_j^2},\qquad
+ E(z)=(1+S(z))\sin z+i\cos z .
+\end{equation}
+The series converges locally uniformly away from the poles, which are cancelled in $E$ by the zeros of $\sin z$.
+
+\begin{lemma}\label{realize}
+Under~\eqref{small} there is a real potential $q$ with $\ell(q)=1$, $w\ne0$ on $\ol{\Cp}$ and $E_q=E$. The spectrum $\sigma_{\DN}$ is the same as for $q=0$. The spectrum $\sigma_{\DD}$ is obtained from $\{\pi^2 k^2:k\ge1\}$ by replacing each $a_j^2$ by $\alpha_j^2$, where
+\begin{equation}\label{shift}
+ a_j-\pi/2<\alpha_j<a_j,\qquad
+ a_j^2-\alpha_j^2=\frac{2d_j}{1+r_j},\qquad
+ r_j=\sum_{k\ne j}\frac{2d_k}{\alpha_j^2-a_k^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{E} the candidate Jost function is
+\begin{equation}\label{candidate}
+ F(z)=-ie^{iz}E(z)=1+\tfrac12(1-e^{2iz})S(z).
+\end{equation}
+Here we used the identities $-ie^{iz}(\sin z+i\cos z)=1$ and $-ie^{iz}\sin z=\frac12(1-e^{2iz})$. Let $\Im z\ge0$. For every $\eta$ with $\Im\eta\ge0$ we have $|1-e^{i\eta}|=\left|\int_0^\eta e^{is}\dd s\right|\le|\eta|$. Since $a_j\in\pi\N$, we have $e^{2iz}=e^{2i(z\mp a_j)}$, and hence $|1-e^{2iz}|\le2|z\mp a_j|$ for both signs. Together with the decomposition
+\[
+ \frac{2d_j}{z^2-a_j^2}=\frac{d_j}{a_j}\left(\frac1{z-a_j}-\frac1{z+a_j}\right)
+\]
+this shows that the term of~\eqref{candidate} with index $j$ is at most $2d_j/a_j$ in absolute value. Therefore $|F(z)-1|\le2\sum_j d_j/a_j<1$ for $\Im z\ge0$. Furthermore,
+\begin{equation}\label{sinc}
+ zS(z)\sin z=\sum_j d_j\left(\frac{\sin z}{z-a_j}+\frac{\sin z}{z+a_j}\right).
+\end{equation}
+The functions on the right, with both signs and all indices, are mutually orthogonal in $L^2(\R)$ and have squared norm $\pi$. Indeed, up to signs they are translates of 
+\begin{gather*}
+    \frac{\sin z}{z}=\frac12\int_{-1}^1 e^{itz}\dd t  
+\end{gather*}
+by distinct multiples of $\pi$. Hence the series converges in $\PW([-1,1])$, and therefore locally uniformly. By~\eqref{candidate} we have
+\begin{gather*}
+      z(F(z)-1)=-ie^{iz}zS(z)\sin z,
+\end{gather*}
+and multiplication by $e^{iz}$ maps $\PW([-1,1])$ onto $\PW([0,2])$. Hence $z(F-1)\in\PW([0,2])$, that is,~\eqref{PW} holds with $\ell=1$ and $b=0$. Since $S(-\ol z)=\ol{S(z)}$ and $e^{2i(-\ol z)}=\ol{e^{2iz}}$, we have $F(-\ol z)=\ol{F(z)}$. The inequality $|F-1|<1$ shows that $F$ has no zeros in $\ol{\Cp}$. Thus Theorem~\ref{inverse} with $\ell=1$ gives a real potential $q$ with $\ell(q)\le1$ and without eigenvalues whose Jost function is $w=F$. Then $E_q=E$ by~\eqref{E} and~\eqref{candidate}. It remains to show that $\ell(q)=1$. For $y>0$ we have 
+\begin{gather*}
+-S(-iy)=\sum_j2d_j/(y^2+a_j^2)\ge2d_1/(y^2+a_1^2),     
+\end{gather*}
+so~\eqref{candidate} gives
+\[
+ F(-iy)=1-\tfrac12(e^{2y}-1)S(-iy)\ge1+\frac{(e^{2y}-1)d_1}{y^2+a_1^2}.
+\]
+Hence $\type F\ge2$. Since $\type F=2\ell(q)\le2$ by Theorem~\ref{inverse}, we get $\ell(q)=1$.
+
+For real $z$ the numbers $u(1,z)$, $u'(1,z)$ and $S(z)$ are real. Taking real and imaginary parts in the identity $E_q=E$ on $\R$ and using analytic continuation, we get
+\[
+ z u(1,z)=(1+S(z))\sin z,\qquad u'(1,z)=\cos z .
+\]
+The set $\sigma_{\DN}$ consists of the squares of the zeros of $u'(1,\cdot)$, so $\sigma_{\DN}=\{\pi^2(k-\frac12)^2:k\ge1\}$, as for $q=0$. Let us show that $\sigma_{\DD}$ is positive. If $-\kappa^2\in\sigma_{\DD}$ with $\kappa\ge0$, then $u(1,i\kappa)=0$. However, the function
+\begin{gather*}
+    u(1,z)=(1+S(z))\frac{\sin z}{z}  
+\end{gather*}
+does not vanish at $z=i\kappa$. Indeed, $\sin z/z$ equals $\sinh\kappa/\kappa>0$ at this point, or $1$ if $\kappa=0$, and $1+S(i\kappa)\ge1-2\sum_jd_j/a_j^2>0$ by~\eqref{small}, because $a_j\ge\pi$. Therefore $\sigma_{\DD}$ consists of the squares of the positive zeros of the function $(1+S(z))\sin z$, which is defined at the poles of $S$ by continuity.
+
+At a pole $a_j$ this function has the nonzero limit $d_j\cos(a_j)/a_j$, so $a_j^2\notin\sigma_{\DD}$. At the points of $\pi\N$ different from all $a_j$ it vanishes. Its remaining positive zeros are the positive zeros of $1+S$. For $x>0$ different from the poles we have
+\[
+ S'(x)=-\sum_k\frac{4d_kx}{(x^2-a_k^2)^2}<0 .
+\]
+Hence $S$ is strictly decreasing on $(0,a_1)$, between consecutive positive poles and to the right of the last pole, if there is one. In the last case $S(x)\to0$ as $x\to+\infty$, so $S>0$ to the right of the last pole. Consider the interval whose right endpoint is $a_j$. Since $S(x)\to-\infty$ as $x\uparrow a_j$, the function $1+S$ has at most one zero in it. The point $x=a_j-\pi/2$ lies in this interval, and each of the distances $|x\pm a_k|$ is at least $\pi/2$. By the decomposition into partial fractions, $|S(x)|\le(4/\pi)\sum_k d_k/a_k<1$, so $1+S(x)>0$. Thus $1+S$ has exactly one zero $\alpha_j$ in $(a_j-\pi/2,a_j)$ and no further positive zeros. This proves the description of $\sigma_{\DD}$. Finally, the equation $1+S(\alpha_j)=0$ reads $2d_j/(a_j^2-\alpha_j^2)=1+r_j$, which is~\eqref{shift}.
+\end{proof}
+
+For comparison, taking a single term $a_1=\pi$, $2d_1=7\pi^2/16$ in~\eqref{S} gives the function in~\cite[Remark~5]{BBP},
+\[
+ E(z)=\frac{z^2-9\pi^2/16}{z^2-\pi^2}\sin z+i\cos z .
+\]
+
+\subsection{Isolated changes}
+Suppose now that
+\begin{equation}\label{lac}
+ a_1\ge4\pi,\qquad a_{n+1}\ge2a_n,\qquad
+ 0<d_n\le1,\qquad \sum_{n\ge1}d_n^2<\infty .
+\end{equation}
+Then $a_n\ge2^{n-1}a_1\ge2^{n+1}\pi$, so
+\begin{gather*}
+    2\sum_n d_n/a_n\le4/a_1<1  
+\end{gather*}
+and~\eqref{small} holds. Thus Lemma~\ref{realize} applies.
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{single}
+Assume~\eqref{lac} and $a_nd_n/(\log a_n)^2\to\infty$. Let $Y_n>1/2$ solve
+\[
+ e^{2Y_n}/Y_n=2a_n/d_n .
+\]
+For all sufficiently large $n$ there is a simple resonance $z_n$ such that, as $n\to\infty$,
+\begin{align}
+ z_n&=a_n-\pi/4-iY_n+o(1),\label{singlez}\\
+ Y_n&=\tfrac12\log(a_n/d_n)+\tfrac12\log\log(a_n/d_n)+o(1).\label{singleY}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+All limits in this proof are taken as $n\to\infty$, and $c$, $C$ denote positive absolute constants.
+
+Since $e^{2Y}/Y$ increases from $2e$ to infinity for $Y\ge1/2$ and $2a_n/d_n\ge8\pi>2e$, the root is well defined. Write $L_n=\log(a_n/d_n)$. Then $L_n\to\infty$, because $d_n\le1$ and $a_n\to\infty$. Taking logarithms in the equation for $Y_n$, we get $2Y_n=L_n+\log(2Y_n)$. Since $2Y_n>1$, this gives $2Y_n\ge L_n$, hence $Y_n\to\infty$ and then $2Y_n/L_n\to1$. Therefore $\log(2Y_n)-\log L_n\to0$, and the equation takes the form $2Y_n=L_n+\log L_n+o(1)$, which is~\eqref{singleY}. The hypothesis $a_nd_n/(\log a_n)^2\to\infty$ gives $1/a_n\le d_n\le1$ for large $n$, so $\log a_n\le L_n\le2\log a_n$. Hence $c\log a_n\le Y_n\le C\log a_n$ for large $n$.
+
+Put
+\[
+ b_n=a_n-\pi/4-iY_n,\qquad \eps_n=\frac1{Y_n}+\frac{(\log a_n)^2}{a_nd_n}.
+\]
+Then $\eps_n\to0$. We claim that for all large $n$
+\begin{equation}\label{Ssingle}
+ \left|S(b_n+\zeta)-\frac{id_n}{a_nY_n}\right|\le C\eps_n\frac{d_n}{a_nY_n},\qquad |\zeta|\le1 .
+\end{equation}
+Let $z=b_n+\zeta$ with $|\zeta|\le1$. First consider the term of $S$ with index $n$. We have $z-a_n=-iY_n-\pi/4+\zeta$ and $z+a_n=2a_n-iY_n-\pi/4+\zeta$. Hence $z^2-a_n^2=-2ia_nY_n(1+\eta)$ with $|\eta|\le C(1/Y_n+Y_n/a_n)\le C\eps_n$, and therefore
+\[
+ \left|\frac{2d_n}{z^2-a_n^2}-\frac{id_n}{a_nY_n}\right|\le C\eps_n\frac{d_n}{a_nY_n}.
+\]
+Now consider the terms with $k\ne n$. For $k<n$ we have $a_k\le a_n/2$, so $|z^2-a_k^2|\ge ca_n^2$. For $k>n$ we have $a_k\ge2^{k-n}a_n$, so $|z^2-a_k^2|\ge ca_k^2\ge c4^{k-n}a_n^2$. Since $d_k\le1$ and $n\le C\log a_n$, we obtain
+\[
+ \sum_{k\ne n}\frac{2d_k}{|z^2-a_k^2|}
+ \le \frac{C(n-1)}{a_n^2}+\frac C{a_n^2}\sum_{k>n}4^{n-k}
+ \le\frac{C\log a_n}{a_n^2}
+ \le C\frac{(\log a_n)^2}{a_nd_n}\cdot\frac{d_n}{a_nY_n}.
+\]
+In the last step we used $Y_n\le C\log a_n$. The right hand side is at most $C\eps_nd_n/(a_nY_n)$. Adding the two estimates, we get~\eqref{Ssingle}.
+
+Next we show that for all large $n$
+\begin{equation}\label{Fsingle}
+ \left|F(b_n+\zeta)-\big(1-e^{2i\zeta}\big)\right|\le C\eps_n,\qquad |\zeta|\le1 .
+\end{equation}
+Since $a_n\in\pi\N$, we have $e^{2i(b_n+\zeta)}=e^{-i\pi/2}e^{2Y_n}e^{2i\zeta}=-i e^{2Y_n}e^{2i\zeta}$. By the definition of $Y_n$ we have $e^{2Y_n}d_n/(a_nY_n)=2$. Write $S(b_n+\zeta)=id_n(1+\delta)/(a_nY_n)$. Then $|\delta|\le C\eps_n$ by~\eqref{Ssingle}, and
+\[
+ \tfrac12e^{2i(b_n+\zeta)}S(b_n+\zeta)
+ =\tfrac12\big({-i}e^{2Y_n}e^{2i\zeta}\big)\frac{id_n}{a_nY_n}(1+\delta)
+ =e^{2i\zeta}(1+\delta).
+\]
+By~\eqref{candidate},
+\[
+ F(b_n+\zeta)=1-e^{2i\zeta}+\tfrac12S(b_n+\zeta)-e^{2i\zeta}\delta .
+\]
+Here $|e^{2i\zeta}|\le e^2$ and $|S(b_n+\zeta)|\le2d_n/(a_nY_n)\le2\eps_n$ for large $n$. This proves~\eqref{Fsingle}.
+
+The zeros of the function $1-e^{2i\zeta}$ are the points of $\pi\Z$, and they are simple. Fix $r\in(0,1]$. On the circle $|\zeta|=r$ this function does not vanish, so its modulus is at least some $m_r>0$ there, and its only zero in the disc $|\zeta|<r$ is the simple zero $\zeta=0$. If $n$ is so large that the right hand side of~\eqref{Fsingle} is less than $m_r$, then by Rouch\'e's theorem the function $\zeta\mapsto F(b_n+\zeta)$ has exactly one zero in the disc $|\zeta|<r$, and this zero is simple. For $r=1$ this gives, for all large $n$, a unique zero $z_n$ of $F$ in the disc $|z-b_n|<1$. It lies in $\Cmi$, so it is a resonance. Since $r$ can be taken arbitrarily small, $z_n-b_n\to0$. This proves~\eqref{singlez}.
+\end{proof}
+
+For $0<\theta<1/2$, take $a_n=\pi2^{n+1}$ and $d_n=\theta a_n^{-2\theta}\log a_n$. Then $d_n\le1/(2e)$, since the maximum of $\theta a^{-2\theta}\log a$ over $a>1$ equals $1/(2e)$, and the hypotheses of Proposition~\ref{single} hold. Here $L_n=\log(a_n/d_n)=(1+2\theta)\log a_n-\log\log a_n-\log\theta$, and hence $\log L_n=\log\log a_n+\log(1+2\theta)+o(1)$. Let $x_n=\Re z_n$, so that $x_n-a_n$ is bounded. By~\eqref{singlez} and~\eqref{singleY} we obtain, as $n\to\infty$,
+\[
+ -\Im z_n=(\tfrac12+\theta)\log x_n+\tfrac12\log\frac{1+2\theta}{\theta}+o(1).
+\]
+Taking $a_n=\pi2^{2^n}$ and $d_n=1/n$ instead gives a single potential for which
+\[
+ -\Im z_n=\tfrac12\log x_n+\tfrac12\log\log x_n+\tfrac12\log n+o(1),
+ \qquad \log n=\log\log\log x_n+O(1).
+\]
+Indeed, here $L_n=\log a_n+\log n$ and $\log L_n=\log\log a_n+o(1)$, while $\log\log a_n=n\log2+O(1)$.
+Thus isolated changes suffice to show that the constant $1/2$ in front of $\log|z|$ in~\eqref{sharp} is sharp.
+
+\subsection{Groups of consecutive changes}
+To show that the constant $1/4$ in front of $\log\log|z|$ in~\eqref{sharp} is sharp as well, we use the following observation. At depth $Y$ the denominators $z-a_j$ have comparable moduli for about $Y$ consecutive points $a_j$ near $\Re z$. Distributing a fixed squared norm among these points makes their combined contribution of order $Y^{-1/2}$ in place of $Y^{-1}$.
+
+\begin{proof}[Proof of the second part of Theorem~\ref{strip}]
+Choose $A_n\in\pi\N$ so large that
+\begin{equation}\label{centres}
+ A_{n+1}\ge4A_n,\qquad \log A_n\ge n^2,\qquad
+ \omega(A_n/2)\ge n.
+\end{equation}
+Put $M_n=\lfloor\log A_n\rfloor$. In~\eqref{S} take the points and coefficients
+\begin{equation}\label{blocks}
+ a_{n,j}=A_n+\pi j,\qquad d_{n,j}=\frac1{n\sqrt{M_n}},
+ \qquad -M_n\le j\le M_n,\quad n\ge1 .
+\end{equation}
+For $A_1$ sufficiently large the groups are disjoint, $a_{n,j}\in[3A_n/4,5A_n/4]$ and
+\[
+ \sum_{n,j}d_{n,j}^2\le3\sum_n n^{-2},\qquad
+ \sum_{n,j}\frac{d_{n,j}}{a_{n,j}}\le C\sum_n\frac{\sqrt{\log A_n}}{nA_n}<\frac12 .
+\]
+The last sum tends to zero as $A_1\to\infty$ by geometric growth. Lemma~\ref{realize} gives the corresponding potential $q$ with $\ell(q)=1$.
+
+Set
+\begin{equation}\label{Yblock}
+ c_*=\frac2\pi\arctan(2\pi),\qquad
+ Y_n=\frac12\log\frac{2nA_n\sqrt{M_n}}{c_*},\qquad
+ b_n=A_n-\frac\pi4-iY_n .
+\end{equation}
+Since $\log n\le\frac12\log\log A_n$ by~\eqref{centres} and $M_n=\log A_n+O(1)$, we have $Y_n=\frac12\log A_n+O(\log\log A_n)$, and hence $Y_n/M_n\to1/2$. In the rest of the proof $o(1)$ denotes a quantity that tends to zero as $n\to\infty$ uniformly in $\zeta$, $|\zeta|\le1$. We claim that for $z=b_n+\zeta$, $|\zeta|\le1$,
+\begin{equation}\label{asympS}
+ S(z)=\frac{i c_*+o(1)}{nA_n\sqrt{M_n}} .
+\end{equation}
+First consider the terms of group $n$, writing $A=A_n$, $M=M_n$ and $\xi=z-A=-\pi/4-iY_n+\zeta$. Then $|\xi|=O(M)$ and $-\Im\xi\asymp M$. Since $z-a_{n,j}=\xi-\pi j$ and $z+a_{n,j}=2A+\xi+\pi j$, the term with index $j$ equals
+\[
+ \frac{2d_{n,j}}{z^2-a_{n,j}^2}
+ =\frac1{nA\sqrt M}\cdot\frac{2A}{z+a_{n,j}}\cdot\frac1{\xi-\pi j},
+ \qquad \frac{2A}{z+a_{n,j}}=1+O(M/A).
+\]
+Each of the $2M+1$ numbers $|\xi-\pi j|$ is at least $|\Im\xi|\ge cM$, so the sum of the absolute values of $1/(\xi-\pi j)$ is bounded. Hence the sum of the terms of group $n$ is
+\[
+ \frac{1}{nA\sqrt M}
+ \left(\sum_{j=-M}^M\frac{1}{\xi-\pi j}+O(M/A)\right).
+\]
+The sum in parentheses is a Riemann sum,
+\[
+ \sum_{j=-M}^M\frac{1}{\xi-\pi j}=\frac1M\sum_{j=-M}^M\frac{1}{\xi/M-\pi j/M}.
+\]
+Since $\xi/M\to-i/2$ uniformly in $\zeta$, it converges uniformly to
+\[
+ \int_{-1}^1\frac{\dd t}{-i/2-\pi t}
+ =\frac i2\int_{-1}^1\frac{\dd t}{\pi^2t^2+1/4}
+ =\frac{2i}\pi\arctan(2\pi)=i c_* .
+\]
+In the first equality we used that the real part $-\pi t/(\pi^2t^2+1/4)$ of the integrand is odd.
+
+For $k<n$ we have $a_{k,j}\le5A_k/4\le5A/16$, so $|z^2-a_{k,j}^2|\ge cA^2$. Group $k$ consists of $2M_k+1$ terms with the coefficients $1/(k\sqrt{M_k})$. Hence the sum of the absolute values of the earlier groups is at most
+\[
+ \frac C{A^2}\sum_{k<n}\frac{\sqrt{M_k}}{k}
+ \le \frac{C n\sqrt M}{A^2}.
+\]
+For $k>n$ we have $a_{k,j}\ge3A_k/4\ge3A$, so $|z^2-a_{k,j}^2|\ge cA_k^2$. Hence the later groups contribute at most $C\sum_{k>n}\sqrt{M_k}/A_k^2=O(A^{-3/2})$, because $\sqrt{M_k}\le CA_k^{1/2}$ and $A_k\ge4^{k-n}A$. Both bounds are $o(1/(nA\sqrt M))$, because $n^2\le\log A$ by~\eqref{centres} and $M\le\log A$. This proves~\eqref{asympS}.
+
+Now $e^{2ib_n}=-i e^{2Y_n}$ because $A_n\in\pi\N$, and $e^{2Y_n}=2nA_n\sqrt{M_n}/c_*$ by~\eqref{Yblock}. By~\eqref{asympS}, $\sup_{|\zeta|\le1}|S(b_n+\zeta)|\to0$ as $n\to\infty$, and
+\[
+ \tfrac12e^{2iz}S(z)=\tfrac12\big({-i}e^{2Y_n}e^{2i\zeta}\big)\frac{ic_*+o(1)}{nA_n\sqrt{M_n}}=e^{2i\zeta}+o(1),
+\]
+so that, by~\eqref{candidate},
+\[
+ F(b_n+\zeta)=1-e^{2i\zeta}+o(1),\qquad |\zeta|\le1 .
+\]
+As in the proof of Proposition~\ref{single}, Rouch\'e's theorem gives a simple zero $z_n=b_n+o(1)$ of $F$ for all large $n$. Write $x_n=\Re z_n$. Then $-\Im z_n=Y_n+o(1)$, and by~\eqref{Yblock}
+\[
+ Y_n=\tfrac12\log A_n+\tfrac14\log M_n+\tfrac12\log n+\tfrac12\log(2/c_*).
+\]
+Since $x_n=A_n+O(1)$ and $M_n=\log A_n+O(1)$, we have $\log A_n=\log x_n+o(1)$ and $\log M_n=\log\log x_n+o(1)$. Therefore
+\begin{equation}\label{lastdepth}
+ -\Im z_n=\tfrac12\log x_n+\tfrac14\log\log x_n+\tfrac12\log n+\tfrac12\log(2/c_*)+o(1).
+\end{equation}
+Since $x_n\ge A_n/2$ for all large $n$ and $\omega$ is increasing, condition~\eqref{centres} gives $\omega(x_n)\ge n$. The sum of the last three terms in~\eqref{lastdepth} is less than $n$ for large $n$, and hence $-\Im z_n<\frac12\log x_n+\frac14\log\log x_n+\omega(x_n)$ for all large $n$. Since $x_n\le|z_n|$ and the right hand side is increasing in $x_n$, this implies~\eqref{upper} after discarding finitely many terms.
+\end{proof}
+
+\appendix
+\section{Prescribed bound states}\label{bound}
+
+We now allow $\mathcal H_q$ to have negative eigenvalues. In Theorem~\ref{inverse} the requirement that $F$ has no zeros in $\Cp$ is then replaced by the following one~\cite[Definition~J]{K2}. All zeros of $F$ in $\Cp$ must be simple and of the form $i\kappa_j$, where $\kappa_1>\cdots>\kappa_N>0$, and
+\begin{equation}\label{sign}
+ (-1)^j F(-i\kappa_j)>0,\qquad 1\le j\le N .
+\end{equation}
+These zeros correspond to the eigenvalues $-\kappa_j^2$. The representation~\eqref{PW} remains valid. In particular, the lower bound~\eqref{sharp} holds without any assumption on the eigenvalues.
+
+Resonances lying on the negative imaginary axis are called antibound states. Simon~\cite{Simon} proved that the number of antibound states on the segment between the points $-i\kappa_j$ and $-i\kappa_{j+1}$, that is, between the reflections of two consecutive zeros $i\kappa_j$ and $i\kappa_{j+1}$ of $w$, is odd. This parity condition appears in part~(1) below. For the conversion of resonances into bound states while preserving compact support, see Aktosun, Sacks and \"Unl\"u~\cite{ASU}.
+
+\begin{thm}\label{eig}
+Let $\Gamma$ be as in Theorem~\ref{full}, let $\kappa_1>\cdots>\kappa_N>0$ with $N\ge1$, and fix $m\in\{0,1\}$. There exists a real compactly supported $q\in L^2(\R_+)$ with resonances $\Gamma$, eigenvalues exactly $-\kappa_j^2$ and $\operatorname{ord}_0w=m$ if and only if both of the following conditions hold.
+\begin{enumerate}
+\item None of the points $-i\kappa_j$ belongs to $\Gamma$. The number of points of $\Gamma$ on each open segment $(-i\kappa_j,-i\kappa_{j+1})$ is odd, and the number on $(-i\kappa_N,0)$ plus $m$ is even.
+\item There are $\ell>0$ and $\beta\in\R$ such that conditions~\eqref{one} and~\eqref{two} hold for the function
+\[
+ Q(x)=P_\Gamma(x)+\sum_{j=1}^N\frac{\kappa_j}{x^2+\kappa_j^2}
+       +\frac{m}{1+x^2}-\ell .
+\]
+\end{enumerate}
+The potential is unique, $\ell=\ell(q)$ and
+$\beta=\frac12\int_0^\ell q(t)\dd t+2\sum_{j=1}^N\kappa_j+m$.
+\end{thm}
+
+\begin{proof}
+We first show that~\eqref{sign} is equivalent to the first condition. Let $F$ be an entire function satisfying $F(-\ol z)=\ol{F(z)}$ and~\eqref{PW} whose zeros on the imaginary axis are simple zeros at the points $i\kappa_j$, a zero of order $m$ at the origin and the points of $\Gamma$ on the negative imaginary axis, counted with multiplicities. The symmetry shows that $F(it)$ is real for real $t$, and $F(it)\to1$ as $t\to+\infty$ by~\eqref{PW}. We follow the sign of $F(it)$ as $t$ decreases. A zero of order $k$ multiplies the sign by $(-1)^k$. Since the zeros $i\kappa_1,\dots,i\kappa_N$ are simple, the sign of $F(it)$ is $(-1)^N$ for $0<t<\kappa_N$. Let $n_N$ be the number of points of $\Gamma$ on $(-i\kappa_N,0)$, and let $n_j$ be the number of points of $\Gamma$ on $(-i\kappa_j,-i\kappa_{j+1})$ for $1\le j<N$. After the zero of order $m$ at the origin and the $n_N$ zeros below it, the sign is $(-1)^{N+m+n_N}$. Hence~\eqref{sign} holds for $j=N$ if and only if $-i\kappa_N\notin\Gamma$ and $m+n_N$ is even. Similarly, if neither $-i\kappa_j$ nor $-i\kappa_{j+1}$ belongs to $\Gamma$, then $F(-i\kappa_j)$ has the sign of $(-1)^{n_j}F(-i\kappa_{j+1})$. Hence, given~\eqref{sign} for $j+1$, it holds for $j$ if and only if $-i\kappa_j\notin\Gamma$ and $n_j$ is odd. This proves the equivalence. In particular, the Jost function $w$ of a potential as in the theorem satisfies the first condition.
+
+Next set
+\[
+ F_*(z)=w(z)\prod_{j=1}^N\frac{z+i\kappa_j}{z-i\kappa_j}.
+\]
+Since $(z+i\kappa)/(z-i\kappa)=1+2i\kappa/z+O(z^{-2})$ as $|z|\to\infty$, the product equals $1+2i\sum_j\kappa_j/z+O(z^{-2})$. Hence $F_*$ satisfies~\eqref{PW} by~\eqref{flip}, with $b$ increased by $2\sum_j\kappa_j$. It has no zeros in $\Cp$, the same order at zero, and one additional lower half-plane zero at each $-i\kappa_j$. Applying Theorems~\ref{inverse} and~\ref{full} gives the second condition. Conversely, the second condition supplies $F_*$ uniquely by Theorem~\ref{full}. Dividing out the displayed product gives an entire function with exactly the required zeros. It satisfies~\eqref{PW} and~\eqref{sign}, so Korotyaev's theorem gives the required unique potential.
+\end{proof}
+
+The class of multisets that can be included in a resonance set does not change if eigenvalues are allowed.
+
+\begin{thm}\label{incleig}
+Let $\Lambda$ be a multiset in $\Cmi$. There exists a real compactly supported potential $q\in L^2(\R_+)$, for which the operator $\calH_q$ is allowed to have eigenvalues, such that $\Lambda\subset\Res(q)$ if and only if $D(\Lambda)<\infty$ and there is $c>0$ such that $\Lambda$ is disjoint from the forbidden domain~\eqref{logdepth}.
+\end{thm}
+
+\begin{proof}
+If the two conditions hold, then Theorem~\ref{incl} gives a potential $q$ with $\Lambda\subset\Res(q)$ such that $\calH_q$ has no eigenvalues. Hence only the necessity requires a proof.
+
+Let $q$ be a real compactly supported potential in $L^2(\R_+)$ such that $\calH_q$ has the eigenvalues $-\kappa_j^2$, where $\kappa_1>\cdots>\kappa_N>0$, and let $\Lambda\subset\Res(q)$. Consider the function
+\[
+ F_*(z)=w(z)\prod_{j=1}^N\frac{z+i\kappa_j}{z-i\kappa_j}
+\]
+from the proof of Theorem~\ref{eig}. It is entire, because the poles of the product are cancelled by the zeros $i\kappa_j$ of $w$. It satisfies $F_*(-\ol z)=\ol{F_*(z)}$, because both $w$ and the product have this symmetry. As shown in the proof of Theorem~\ref{eig}, the function $F_*$ satisfies~\eqref{PW} with $\ell=\ell(q)$ and has no zeros in $\Cp$. Its real zeros are those of $w$, that is, at most a simple zero at the origin. By Theorem~\ref{inverse}, $F_*$ is the Jost function of a real potential $q_*\in L^2(\R_+)$ with $\ell(q_*)\le\ell(q)$ such that $\calH_{q_*}$ has no eigenvalues. The zeros of $F_*$ in $\Cmi$ are the zeros of $w$ in $\Cmi$ and the points $-i\kappa_j$. Hence $\Lambda\subset\Res(q)\subset\Res(q_*)$, and the necessity in Theorem~\ref{incl}, applied to $q_*$, gives the two conditions.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ASU}
+T.~Aktosun, P.~Sacks and M.~\"Unl\"u,
+\emph{Inverse problems for selfadjoint Schr\"odinger operators on the half line with compactly supported potentials},
+J. Math. Phys. \textbf{56} (2015),
+\href{https://doi.org/10.1063/1.4907558}{022106}.
+
+\bibitem{BBP}
+A.~Baranov, Yu.~Belov and A.~Poltoratski,
+\emph{De Branges functions of Schroedinger equations},
+Collect. Math. \textbf{68} (2017),
+\href{https://doi.org/10.1007/s13348-016-0168-0}{251--263}.
+See also \href{https://arxiv.org/abs/1510.07792}{arXiv:1510.07792}.
+
+\bibitem{BG}
+Yu.~Belov and P.~Gubkin,
+\emph{Resonances sets of Schr\"odinger operators},
+J. Spectr. Theory (2026), published online,
+\href{https://doi.org/10.4171/JST/636}{doi:10.4171/JST/636}.
+
+\bibitem{BO}
+B.~Berndtsson and J.~Ortega-Cerd\`a,
+\emph{On interpolation and sampling in Hilbert spaces of analytic functions},
+J. Reine Angew. Math. \textbf{464} (1995), 109--128.
+
+\bibitem{CC}
+T.~J.~Christiansen and T.~Cunningham,
+\emph{Singularities and asymptotic distribution of resonances for Schr\"odinger operators in one dimension},
+Asymptot. Anal. \textbf{143} (2025),
+\href{https://doi.org/10.3233/ASY-241928}{619--640}.
+
+\bibitem{DZ}
+S.~Dyatlov and M.~Zworski,
+\emph{Mathematical Theory of Scattering Resonances},
+Graduate Studies in Mathematics \href{https://doi.org/10.1090/gsm/200}{\textbf{200}},
+American Mathematical Society, Providence, RI, 2019.
+
+\bibitem{F}
+R.~Froese, \emph{Asymptotic distribution of resonances in one dimension},
+J. Differential Equations \textbf{137} (1997),
+\href{https://doi.org/10.1006/jdeq.1996.3248}{251--272}.
+
+\bibitem{Garnett}
+J.~B.~Garnett, \emph{Bounded Analytic Functions},
+rev. first ed., Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007.
+
+\bibitem{K}
+E.~Korotyaev,
+\emph{Inverse resonance scattering on the half line},
+Asymptot. Anal. \textbf{37} (2004),
+\href{https://doi.org/10.3233/ASY-2004-605}{215--226}.
+
+\bibitem{KS}
+E.~Korotyaev, \emph{Stability for inverse resonance problem},
+Int. Math. Res. Not. \textbf{2004} (2004), no.~73,
+\href{https://doi.org/10.1155/S1073792804140609}{3927--3936}.
+
+\bibitem{K2}
+E.~L.~Korotyaev, \emph{Discretization of inverse scattering on a half line},
+Math. Nachr. \textbf{296} (2023),
+\href{https://doi.org/10.1002/mana.202200236}{5322--5345}.
+See also \href{https://arxiv.org/abs/2007.07870v2}{arXiv:2007.07870v2}.
+
+\bibitem{MNSW}
+M.~Marletta, S.~Naboko, R.~Shterenberg and R.~Weikard,
+\emph{On the inverse resonance problem for Jacobi operators---uniqueness and stability},
+J. Anal. Math. \textbf{117} (2012),
+\href{https://doi.org/10.1007/s11854-012-0020-8}{221--247}.
+
+\bibitem{MSW}
+M.~Marletta, R.~Shterenberg and R.~Weikard,
+\emph{On the inverse resonance problem for Schr\"odinger operators},
+Comm. Math. Phys. \textbf{295} (2010),
+\href{https://doi.org/10.1007/s00220-009-0928-8}{465--484}.
+
+\bibitem{Simon}
+B.~Simon, \emph{Resonances in one dimension and Fredholm determinants},
+J. Funct. Anal. \textbf{178} (2000),
+\href{https://doi.org/10.1006/jfan.2000.3669}{396--420}.
+
+\bibitem{Z}
+M.~Zworski, \emph{Distribution of poles for scattering on the real line},
+J. Funct. Anal. \textbf{73} (1987),
+\href{https://doi.org/10.1016/0022-1236(87)90069-3}{277--296}.
+
+\end{thebibliography}
+\end{document}

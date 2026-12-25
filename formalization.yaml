@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Resonance sets and the logarithmic strip for Schrödinger operators on the half-line"
+  description: >-
+    Lean formalization, in progress, of results on the resonances of Schrödinger operators on the
+    half-line with real compactly supported square integrable potentials: a characterization of the
+    resonance sets in terms of the Poisson density, a criterion for a multiset to be contained in a
+    resonance set, and the sharp width of the resonance-free logarithmic strip for potentials
+    supported on a fixed interval. The statements are written; no theorem is proved yet.
+  authors: ["Pavel Gubkin"]
+  responsible_maintainers: ["Pavel Gubkin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.SP", "math.CV"]
+  msc2020: ["34L25", "34A55", "30D15", "30H10"]
+sources:
+  - title: "Resonance sets and the logarithmic strip for Schrödinger operators on the half-line"
+    authors: ["Yurii Belov", "Pavel Gubkin"]
+    type: "paper"
+    id: "resonances_half_line.tex"
+    location: "All theorems and proofs, including Theorem A and the appendix"
+    relationship: "formalizes"
+    note: >-
+      Manuscript kept with the project. Its AI disclosure describes the use of AI models. The
+      licence of the manuscript has not been settled yet.
+    author_endorsement: "participated"
+  - title: "Discretization of inverse scattering on a half line"
+    authors: ["Evgeny L. Korotyaev"]
+    type: "article"
+    id: "doi:10.1002/mana.202200236"
+    location: "Definition J and Theorem 1.1(i)"
+    relationship: "background"
+    note: "Source of Theorem A, which is to be proved here by a different route."
+status:
+  scope: >-
+    Statements only. The aim is to formalize all proofs of the manuscript, including both proofs of
+    Theorem 1.2, together with the quoted characterization of Jost functions and Hörmander's
+    estimate. Not included: results that the manuscript only mentions.
+  sorry_count: 26
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean and Mathlib via Lake in the local repository."
+  spend_usd: "not tracked"
+  notes: >-
+    Pavel Gubkin supplied the manuscript and decided the scope. Claude Opus 5.6 drafted the
+    statements, the project instructions and the proof plan.
+fidelity:
+  divergences: >-
+    Statements. Solutions are pairs (f, f') related by integral equations, since q is only square
+    integrable. Multisets are multiplicity functions, and the assumption that they are discrete is
+    omitted because it follows from either side of the criteria. The Dirichlet condition at zero,
+    implicit in the manuscript, is explicit in the definition of eigenvalues. The lower bound in
+    Theorem 1.3 is stated without the assumption on eigenvalues, as remarked in Appendix A.
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No person has audited the statements against the manuscript yet."
+alignment:
+  namespace: "HalfLine"
+  statements:
+    - source: "Definition of the Jost function, Section 1"
+      lean: "HalfLine.jostFunction_spec"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Eigenvalues and zeros of the Jost function, Section 1 and Appendix A"
+      lean: "HalfLine.isEigenvalue_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Absence of eigenvalues, Section 1"
+      lean: "HalfLine.noEigenvalues_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A, criterion"
+      lean: "HalfLine.jost_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A with bound states, Appendix A"
+      lean: "HalfLine.jost_iff_eigen"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A, uniqueness"
+      lean: "HalfLine.jost_injective"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A, type and mean value"
+      lean: "HalfLine.jost_type"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Lemma 3.1"
+      lean: "HalfLine.phase_derivative"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.1, criterion"
+      lean: "HalfLine.full_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.1, uniqueness and parameters"
+      lean: "HalfLine.full_unique"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Remark at the end of Section 3.2"
+      lean: "HalfLine.resonances_infinite"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Corollary 3.2"
+      lean: "HalfLine.full_of_simple"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.2, criterion"
+      lean: "HalfLine.incl_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.2, formula (1.5)"
+      lean: "HalfLine.incl_length"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Section 5, problem (5.1)"
+      lean: "HalfLine.interpolation"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Section 5, second proof of Theorem 1.2"
+      lean: "HalfLine.interpolation_inclusion"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.3, formula (1.7)"
+      lean: "HalfLine.strip_lower"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem 1.3, formula (1.8)"
+      lean: "HalfLine.strip_sharp"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Formula (6.1)"
+      lean: "HalfLine.regular_solution"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Lemma 6.1"
+      lean: "HalfLine.realize"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Proposition 6.2"
+      lean: "HalfLine.single"
+      module: "Challenge"
+      status: "sorry"
+    - source: "First example after Proposition 6.2"
+      lean: "HalfLine.example_power"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Second example after Proposition 6.2"
+      lean: "HalfLine.example_log"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A.1, criterion"
+      lean: "HalfLine.eigen_iff"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A.1, uniqueness and parameters"
+      lean: "HalfLine.eigen_unique"
+      module: "Challenge"
+      status: "sorry"
+    - source: "Theorem A.2"
+      lean: "HalfLine.incl_eigen_iff"
+      module: "Challenge"
+      status: "sorry"
+acknowledgements: "Lean, Mathlib and Comparator."
