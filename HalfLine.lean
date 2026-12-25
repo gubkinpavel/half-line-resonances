@@ -45,6 +45,7 @@ public import HalfLine.Removable
 public import HalfLine.Residues
 public import HalfLine.SignParity
 public import HalfLine.Solutions
+public import HalfLine.StripLower
 public import HalfLine.TheoremA
 public import HalfLine.Uniqueness
 public import HalfLine.Volterra
