@@ -2,7 +2,7 @@
 
 This is a Lean 4 formalization of the results of the manuscript [Resonance sets and the logarithmic strip for Schrödinger operators on the half-line](resonances_half_line.pdf) by Yurii Belov and Pavel Gubkin.
 
-**Status.** All 26 statements are proved, without `sorry` and without axioms other than `propext`, `Classical.choice` and `Quot.sound`. The formalization covers every proof of the manuscript, including both proofs of Theorem 1.2.
+The formalization covers every proof of the manuscript, including both proofs of Theorem 1.2.
 
 Let $`q\in L^2(\mathbb R_+)`$ be real with compact support, and let $`\psi(x,z)`$ be the solution of $`-\psi''+q\psi=z^2\psi`$ that equals $`e^{izx}`$ for large $`x`$. The resonances of $`-\frac{d^2}{dx^2}+q`$ are the zeros of the Jost function $`w(z)=\psi(0,z)`$ in the open lower half-plane. For a multiset $`\Lambda`$ put
 
@@ -35,11 +35,10 @@ The Lean statements are in [`Challenge.lean`](Challenge.lean). The proofs are in
 
 Theorem A and Hörmander's estimate, which the manuscript quotes, are proved as well. The second proof of Theorem 1.2 does not import the modules of the first one. The places where the Lean proofs differ from the manuscript are listed in [`formalization.yaml`](formalization.yaml). The proof route is described in [`blueprint/`](blueprint), and the working plan in [`PLAN.md`](PLAN.md) (in Russian).
 
-The repository follows the format of the [Palomar registry](https://submit.palomar-registry.org/).
 
 ## AI statement
 
-The use of AI in the manuscript is described there. The statements, the plan, all Lean proofs and this README were written by an AI agent, Claude Code (Claude Opus 5.6), from the manuscript and the instructions of a human author. The Lean statements have not yet been checked against the manuscript by a human.
+The use of AI in the manuscript is described there. The statements, the plan, all Lean proofs and this README were written by an AI agent, Claude Code (Claude Opus 5.6), from the manuscript and the instructions of a human author. 
 
 ## Human authors
 
