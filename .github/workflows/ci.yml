@@ -56,32 +56,6 @@ jobs:
         with:
           build: true
 
-  docs:
-    name: Build API documentation
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Check Lean source requirements before builds
-        run: python3 scripts/check-lean-sources.py
-      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
-        with:
-          build: false
-      - name: Build doc-gen4 output
-        working-directory: docbuild
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: "1"
-          DISABLE_EQUATIONS: "1"
-          DOCGEN_SRC: github
-        run: lake build HalfLine:docs
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: api-documentation
-          path: docbuild/.lake/build/doc
-          if-no-files-found: error
-
   comparator:
     name: Check statement against solution
     runs-on: ubuntu-latest
