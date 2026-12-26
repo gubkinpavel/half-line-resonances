@@ -1,14 +1,14 @@
-# Пробелы и неточности рукописи
+# Gaps and inaccuracies in the manuscript
 
-Для каждого пункта указывать: место в `resonances_half_line.tex`, что не сходится, что пробовали,
-влияет ли это на формулировки.
+For each item, record the place in `resonances_half_line.tex`, what goes wrong, what was tried, and
+whether the statements are affected.
 
-При подготовке проекта (25.12.2026) рукопись прочитана целиком, ошибок в доказательствах не
-замечено. 25.12.2026 все доказательства формализованы; ошибок и пробелов в рассуждениях рукописи не
-обнаружено. Замечания:
+The manuscript was read in full when the project was set up (25 December 2026), and no errors in the
+proofs were noticed. On the same day all proofs were formalized; no errors or gaps in the arguments of
+the manuscript were found. Remarks:
 
-- Раздел 1: краевое условие для `H_q` в нуле не названо. Подразумевается условие Дирихле.
-- Раздел 1, «AI disclosure»: пустая ссылка `\cite{}` на формализацию.
-- Теорема 1.1, следствие 3.2, теорема A.1: условие (1.3) неявно содержит конечность `P_Γ` почти всюду.
-  В Lean функция `Q` вещественнозначна, поэтому это условие стоит в формулировках отдельно (журнал
-  `PLAN.md`, п. 7). На смысл теорем не влияет.
+- Section 1: the boundary condition for `H_q` at zero is not named. The Dirichlet condition is meant.
+- Section 1, "AI disclosure": the reference `\cite{}` to the formalization is empty.
+- Theorem 1.1, Corollary 3.2, Theorem A.1: condition (1.3) implicitly contains the finiteness of `P_Γ`
+  almost everywhere. In Lean the function `Q` is real-valued, so this condition is stated separately
+  (see item 7 of the decision log in `PLAN.md`). The meaning of the theorems is not affected.

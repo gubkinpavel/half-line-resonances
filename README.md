@@ -33,7 +33,7 @@ The Lean statements are in [`Challenge.lean`](Challenge.lean). The proofs are in
 | Section 6 | `regular_solution`, `realize`, `single`, `example_power`, `example_log` |
 | Theorems A.1 and A.2 | `eigen_iff`, `eigen_unique`, `incl_eigen_iff` |
 
-Theorem A and Hörmander's estimate, which the manuscript quotes, are proved as well. The second proof of Theorem 1.2 does not import the modules of the first one. The places where the Lean proofs differ from the manuscript are listed in [`formalization.yaml`](formalization.yaml). The plan and the proof route are in [`PLAN.md`](PLAN.md) and [`blueprint/`](blueprint) (in Russian).
+Theorem A and Hörmander's estimate, which the manuscript quotes, are proved as well. The second proof of Theorem 1.2 does not import the modules of the first one. The places where the Lean proofs differ from the manuscript are listed in [`formalization.yaml`](formalization.yaml). The proof route is described in [`blueprint/`](blueprint), and the working plan in [`PLAN.md`](PLAN.md) (in Russian).
 
 The repository follows the format of the [Palomar registry](https://submit.palomar-registry.org/).
 

@@ -40,8 +40,7 @@
 - Каждый новый модуль добавлять в `HalfLine.lean`: это проверяет `scripts/check-project.sh`.
 - Библиотечные модули импортируют только нужное, если это заметно ускоряет сборку.
 - Перед доказательством общего факта искать его в `.lake/packages/mathlib`.
-- Docstring, README и `formalization.yaml` пишутся по-английски, `PLAN.md` и `blueprint/`
-  по-русски.
+- Docstring, README, `blueprint/` и `formalization.yaml` пишутся по-английски, `PLAN.md` по-русски.
 
 ## Проверки
 

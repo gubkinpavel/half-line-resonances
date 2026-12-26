@@ -1,194 +1,218 @@
-# Маршрут доказательства
+# Proof route
 
-Номера формул и теорем даны по рукописи `resonances_half_line.tex`. Маршрут составлен 25.12.2026 до
-начала доказательства. Формулы, которых нет в рукописи (этапы 1–4, 12), выведены вручную и численно
-не проверялись; при сомнении в знаке сверить на простом примере, прежде чем формализовать.
+Formulas and theorems are numbered as in the manuscript `resonances_half_line.tex`. This is the plan
+written on 25 December 2026, before the proofs; only Stage 3 was rewritten afterwards. The finished
+proof differs from the plan as follows.
 
-Разделы 2–6 и приложение A формализуются по тексту рукописи. Ниже для них указаны только места, где
-в Mathlib нет нужного инструмента. Подробно расписано то, что рукопись цитирует.
+- **Stage 6.** The logarithm of `I/B` is shown to be linear by the Borel–Carathéodory theorem, not by
+  comparing Taylor coefficients.
+- **Stage 7.** `U` is constructed on the Fourier side, without introducing the Hilbert transform. In
+  Corollary 3.2 Minkowski's inequality is replaced by an estimate of Hardy type.
+- **Stage 8.** The bound proved in Section 4.1 is `P_W ≤ 3P_Λ` instead of `P_W ≤ 2P_Λ`; this only
+  changes absolute constants. Preimages under `φ` are found by Banach's fixed point theorem.
+- **Stage 9.** The replacement for Rouché's theorem (`LocalZero`) uses a quantitative open mapping
+  theorem instead of a contraction.
+- **Stage 11.** The zeros are moved between the half-planes one at a time.
 
-## Чего нет в Mathlib `v4.37.1`
+All differences between the Lean proofs and the manuscript are listed under `fidelity.divergences` in
+`formalization.yaml`.
 
-Поиском не найдены: теорема Руше, теорема Пэли — Винера, произведения Бляшке в полуплоскости,
-факторизация внутренних функций, преобразование Гильберта, оценка Хёрмандера, теория рассеяния.
+Sections 2–6 and Appendix A are formalized along the text of the manuscript. For them we only record
+the places where Mathlib lacks a tool. The results that the manuscript quotes are described in detail.
 
-Есть и понадобится: `Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable` (формула Пуассона),
-`IsCompactOperator.hasEigenvalue_or_mem_resolventSet` (альтернатива Фредгольма), Планшерель в
-`Mathlib/Analysis/Fourier/LpSpace.lean`, обращение в `Fourier/Inversion.lean`,
+## What is missing in Mathlib `v4.37.1`
+
+A search did not find: Rouché's theorem, the Paley–Wiener theorem, Blaschke products in a half-plane,
+the factorization of inner functions, the Hilbert transform, Hörmander's estimate, scattering theory.
+
+Available and useful: `Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable` (Poisson summation),
+`IsCompactOperator.hasEigenvalue_or_mem_resolventSet` (the Fredholm alternative), Plancherel's theorem
+in `Mathlib/Analysis/Fourier/LpSpace.lean`, Fourier inversion in `Fourier/Inversion.lean`,
 `Complex/PhragmenLindelof.lean`, `Complex/BorelCaratheodory.lean`, `Complex/RemovableSingularity.lean`.
 
-## Что взять из соседних проектов
+## What to take from the neighbouring projects
 
-Из `../decaying potential/ResonanceSets` (пространство имён поменять на `HalfLine`):
+From `../decaying potential/ResonanceSets` (changing the namespace to `HalfLine`):
 
-| Модуль | Что в нём |
+| Module | Contents |
 |---|---|
-| `Primitive` | `IsPrim`: первообразные локально суммируемых функций, правило произведения |
-| `Volterra`, `JostSeries` | итерации Вольтерры, `jostA`, аналитичность по `k` |
-| `HolomorphicIntegral` | голоморфность интеграла с параметром |
+| `Primitive` | `IsPrim`: antiderivatives of locally integrable functions, the product rule |
+| `Volterra`, `JostSeries` | Volterra iterates, `jostA`, analyticity in `k` |
+| `HolomorphicIntegral` | holomorphy of an integral with a parameter |
 | `ContourShift` | `integral_line_eq_zero`, `cauchy_strip`, `integral_inv_sub_inv` |
-| `Removable` | устранимые особенности, интеграл частного по вычетам |
-| `ZeroType`, `CircleLog` | функции нулевого типа, `polynomial_of_growth` |
-| `Parity`, `ParityNec` | знаки на мнимой оси |
-| `Norming` | образец вычисления `w'(iκ)` |
+| `Removable` | removable singularities, the integral of a quotient by residues |
+| `ZeroType`, `CircleLog` | functions of zero type, `polynomial_of_growth` |
+| `Parity`, `ParityNec` | signs on the imaginary axis |
+| `Norming` | a model for the computation of `w'(iκ)` |
 
-Из `../froese conjecture/Froese`: `ZeroCount`, `CosRoots` (образец локализации простого нуля без Руше).
+From `../froese conjecture/Froese`: `ZeroCount`, `CosRoots` (a model for locating a simple zero without
+Rouché's theorem).
 
-## Этап 1. Прямая задача
+## Stage 1. The direct problem
 
-`ψ(x,z) = e^{izx} a(x,z)`, `a(x) = 1 + ∫_x^∞ κ(t−x) q(t) a(t) dt`, `κ(s) = ∫_0^s e^{2izv}dv`. Потенциал
-продолжить нулём на `(−∞,0]` и за `R`; он суммируем, так что годится `Volterra` соседнего проекта.
-Единственность: разность двух решений Йоста равна нулю при больших `x`, дальше единственность задачи
-Коши на `[0,∞)`.
+`ψ(x,z) = e^{izx} a(x,z)`, `a(x) = 1 + ∫_x^∞ κ(t−x) q(t) a(t) dt`, `κ(s) = ∫_0^s e^{2izv}dv`. The
+potential is extended by zero to `(−∞,0]` and beyond `R`; it is integrable, so the module `Volterra` of
+the neighbouring project applies. Uniqueness: the difference of two Jost solutions vanishes for large
+`x`, and then the Cauchy problem on `[0,∞)` has a unique solution.
 
-- `|w(z)| ≤ C e^{2ℓ max(0,−Im z)}` и
-  `w(z) = 1 + (1/2iz)∫_0^ℓ q(t)(e^{2izt} − 1)dt + O(|z|^{−2})`, в том числе на `ℝ`.
-- Вронскиан: `w(z)ψ'(0,−z) − ψ'(0,z)w(−z) = −2iz`. Следствия: при вещественном `x ≠ 0` `w(x) ≠ 0`
-  (иначе `w(−x) = conj w(x) = 0`); порядок нуля в `0` не больше 1.
-- Нуль `z ∈ ℂ₊`: `ψ(·,z) ∈ L²`, `ψ(0,z) = 0`, тождество Лагранжа с сопряжённой функцией даёт
-  `z² ∈ ℝ`, значит, `z = iκ`. Обратно, решение из `L²` при `E = −κ²` пропорционально `ψ(·,iκ)`; при
-  `E ≥ 0` вне носителя `q` решение не лежит в `L²`, если не равно нулю.
-- **Простота и знаки (A.1).** Из `(ψψ̇' − ψ'ψ̇)' = −2zψ²` при `w(iκ) = 0` получаем
-  `ẇ(iκ)ψ'(0,iκ) = −2iκ∫_0^∞ψ²`, а вронскиан даёт `ψ'(0,iκ)w(−iκ) = −2κ`. Поэтому для
-  `f(t) = w(it)` верно `f'(κ) = −w(−iκ)∫ψ²`. Нуль простой. Так как `f → 1` на `+∞` и нули простые,
-  `sgn f'(κ_j) = (−1)^{j−1}`, то есть `(−1)^j w(−iκ_j) > 0`. Теорема Штурма не нужна.
-- `regular_solution`: вронскиан `uψ' − u'ψ` в точках `0` и `1`, как в §6.1.
+- `|w(z)| ≤ C e^{2ℓ max(0,−Im z)}` and
+  `w(z) = 1 + (1/2iz)∫_0^ℓ q(t)(e^{2izt} − 1)dt + O(|z|^{−2})`, in particular on `ℝ`.
+- The Wronskian: `w(z)ψ'(0,−z) − ψ'(0,z)w(−z) = −2iz`. Consequences: `w(x) ≠ 0` for real `x ≠ 0`
+  (otherwise `w(−x) = conj w(x) = 0`); the order of the zero at `0` is at most 1.
+- A zero `z ∈ ℂ₊`: `ψ(·,z) ∈ L²`, `ψ(0,z) = 0`, and Lagrange's identity with the conjugate function gives
+  `z² ∈ ℝ`, so `z = iκ`. Conversely, a solution in `L²` with `E = −κ²` is proportional to `ψ(·,iκ)`; for
+  `E ≥ 0` a nonzero solution is not in `L²` outside the support of `q`.
+- **Simplicity and the signs (A.1).** From `(ψψ̇' − ψ'ψ̇)' = −2zψ²` and `w(iκ) = 0` we get
+  `ẇ(iκ)ψ'(0,iκ) = −2iκ∫_0^∞ψ²`, and the Wronskian gives `ψ'(0,iκ)w(−iκ) = −2κ`. Hence
+  `f'(κ) = −w(−iκ)∫ψ²` for `f(t) = w(it)`, and the zero is simple. Since `f → 1` at `+∞` and the zeros
+  are simple, `sgn f'(κ_j) = (−1)^{j−1}`, that is, `(−1)^j w(−iκ_j) > 0`. Sturm's theorem is not needed.
+- `regular_solution`: the Wronskian `uψ' − u'ψ` at the points `0` and `1`, as in Section 6.1.
 
-## Этап 2. Пэли — Винер
+## Stage 2. Paley–Wiener
 
-**Признак (2.2).** Пусть `G` целая, `G|_ℝ ∈ L²`, `|G(z)| ≤ C(1+|z|)^N e^{2ℓ max(0,−Im z)}`. Плотность
-`g` — обратное преобразование Фурье функции `G|_ℝ`. Чтобы показать `g = 0` вне `[0,2ℓ]`, умножить `G`
-на `(i/(δz+i))^{N+2}` для `t < 0` (полюс в `ℂ₋`, контур вверх) и на сопряжённый множитель для
-`t > 2ℓ`, применить `integral_line_eq_zero` и перейти к пределу `δ → 0` в `L²`. Затем
-`G(z) = ∫_0^{2ℓ} g e^{itz}dt` на `ℝ` почти всюду, дальше теорема о тождестве.
+**The criterion (2.2).** Let `G` be entire, `G|_ℝ ∈ L²`, `|G(z)| ≤ C(1+|z|)^N e^{2ℓ max(0,−Im z)}`. The
+density `g` is the inverse Fourier transform of `G|_ℝ`. To show that `g = 0` outside `[0,2ℓ]`, multiply
+`G` by `(i/(δz+i))^{N+2}` for `t < 0` (the pole is in `ℂ₋`, the contour goes up) and by the conjugate
+factor for `t > 2ℓ`, apply `integral_line_eq_zero` and let `δ → 0` in `L²`. Then
+`G(z) = ∫_0^{2ℓ} g e^{itz}dt` almost everywhere on `ℝ`, and the identity theorem finishes the proof.
 
-**Прямая часть (2.1).** `G(z) = z(w−1) − ib` при `b = ½∫q` равна `−(i/2)∫q(t)e^{2izt}dt + O(1/z)` на `ℝ`,
-то есть лежит в `L²(ℝ)`; рост есть из этапа 1.
+**The direct part of (2.1).** With `b = ½∫q` the function `G(z) = z(w−1) − ib` equals
+`−(i/2)∫q(t)e^{2izt}dt + O(1/z)` on `ℝ`, so it is in `L²(ℝ)`; the growth is known from Stage 1.
 
-**(2.3)** как в рукописи: `z(RF−1) − i(b+c)` принадлежит `L²` на бесконечности, рост сохраняется.
+**(2.3)** as in the manuscript: `z(RF−1) − i(b+c)` is in `L²` at infinity, and the growth is preserved.
 
-## Этап 3. Обратная задача
+## Stage 3. The inverse problem
 
-Первоначальный маршрут через ядра `Ω(y)` и `P(x,s)` заменён контурной формой того же уравнения.
+The original route through the kernels `Ω(y)` and `P(x,s)` was replaced by the contour form of the same
+equation.
 
-Дано: `F` целая, `F(−z̄) = conj F(z)`, `z(F−1) − ib = ĝ(z) = ∫_0^L g(t)e^{itz}dt`, `g ∈ L²(0,L)`, `L = 2ℓ`,
-нули в `ℂ₊` — простые точки `iκ_j` с условием (A.1), на `ℝ` нулей нет, кроме, возможно, простого в `0`.
+Given: `F` is entire, `F(−z̄) = conj F(z)`, `z(F−1) − ib = ĝ(z) = ∫_0^L g(t)e^{itz}dt`, `g ∈ L²(0,L)`,
+`L = 2ℓ`; the zeros in `ℂ₊` are simple points `iκ_j` with condition (A.1), and there are no zeros on `ℝ`
+except possibly a simple one at `0`.
 
-1. **Уравнение** (`LineData`, `LineBounds`, `MarchenkoOp`). Пусть `Y ≥ 4‖g‖₁`; тогда `|F| ≥ 1/2` при
-   `Im l ≥ Y`. На прямой `Im l = Y` положим `φ_x(l) = ĝ(−l)e^{2ilx}/(2πi l F(l))`. Уравнение
+1. **The equation** (`LineData`, `LineBounds`, `MarchenkoOp`). Let `Y ≥ 4‖g‖₁`; then `|F| ≥ 1/2` for
+   `Im l ≥ Y`. On the line `Im l = Y` put `φ_x(l) = ĝ(−l)e^{2ilx}/(2πi l F(l))`. The equation
 
        a(x,k) = 1 + ∫_{Im l = Y} φ_x(l) a(x,l) dl/(l+k),   Im k ≥ Y,
 
-   рассматривается в пространстве непрерывных функций от `1/k` на компакте. Оператор `T_x` компактен,
-   `φ_x ∈ L¹`. При `x = 0` решением служит `F`, при `x ≥ ℓ` решение равно `1`.
-2. **Инъективность `1 − T_x`** при `x ≥ 0` (`LineTransform`, `MarchenkoInj`, `MarchenkoUnit`, `EvenQuotient`,
-   `Residues`) по лемме `Pairing`: для решения однородного уравнения вещественная часть интеграла по
-   `ℝ` неотрицательна, а сумма вычетов в точках `iκ_j` по (A.1) неположительна.
-3. **Гладкий случай** (`MarchenkoSmooth`, `MarchenkoODE`, `MarchenkoVolterra`). Если `g ∈ C_c^∞(0,L)`, то `φ_x`
-   дважды дифференцируема по `x` в `L¹`, и `a'' + 2ika' = Va`, где
-   `V = 2i∂_x ∫φ_x(l)a(x,l)dl`. Отсюда уравнение Вольтерры для `a`.
-4. **Общий случай** (`MarchenkoApprox`, `MarchenkoPotential`, `WeakLimit`, `MarchenkoLimit`,
-   `MarchenkoExist`). `g_n → g` в `L²`, `T_x` сходятся равномерно по `x ≥ 0`, обратные операторы равномерно
-   ограничены на `[0,ℓ]`. Линейная по `g` часть `V_n` — преобразование Фурье, остаток ограничен, так что
-   `V_n` ограничены в `L²(0,ℓ)`. Слабый предел `q` даёт уравнение Вольтерры для `a`, то есть `a` —
-   решение Йоста потенциала `q`, `a(0,·) = F`.
-5. **Вещественность `q`** (`MarchenkoReal`): при `k = iκ` с большим `κ` функция `a` вещественна и не
-   обращается в нуль.
+   is considered in the space of continuous functions of `1/k` on a compact set. The operator `T_x` is
+   compact, `φ_x ∈ L¹`. For `x = 0` the solution is `F`, for `x ≥ ℓ` the solution is `1`.
+2. **Injectivity of `1 − T_x`** for `x ≥ 0` (`LineTransform`, `MarchenkoInj`, `MarchenkoUnit`,
+   `EvenQuotient`, `Residues`) by the lemma in `Pairing`: for a solution of the homogeneous equation the
+   real part of an integral over `ℝ` is nonnegative, while the sum of the residues at the points `iκ_j`
+   is nonpositive by (A.1).
+3. **The smooth case** (`MarchenkoSmooth`, `MarchenkoODE`, `MarchenkoVolterra`). If `g ∈ C_c^∞(0,L)`, then
+   `φ_x` is twice differentiable in `x` with values in `L¹`, and `a'' + 2ika' = Va`, where
+   `V = 2i∂_x ∫φ_x(l)a(x,l)dl`. This gives the Volterra equation for `a`.
+4. **The general case** (`MarchenkoApprox`, `MarchenkoPotential`, `WeakLimit`, `MarchenkoLimit`,
+   `MarchenkoExist`). Let `g_n → g` in `L²`. The operators `T_x` converge uniformly in `x ≥ 0`, and the
+   inverse operators are uniformly bounded on `[0,ℓ]`. The part of `V_n` that is linear in `g` is a
+   Fourier transform and the remainder is bounded, so the `V_n` are bounded in `L²(0,ℓ)`. A weak limit `q`
+   gives the Volterra equation for `a`; thus `a` is the Jost solution of the potential `q`, and
+   `a(0,·) = F`.
+5. **`q` is real** (`MarchenkoReal`): for `k = iκ` with large `κ` the function `a` is real and does not
+   vanish.
 
-## Этап 4. Теорема A
+## Stage 4. Theorem A
 
-- **Единственность.** `w₁ = w₂ = F`. При фиксированном `x`: `f̂(k) = ψ₁(x,k) − ψ₂(x,k)`,
-  `E(k) = F(k)f̂(−k) − F(−k)f̂(k) = −2ik(φ₁ − φ₂)(x,k)`, `φ` — регулярное решение. Оценки леммы `Pairing`
-  выполнены, значит, `ψ₁ = ψ₂` и `q₁ = q₂` почти всюду.
-- **Тип.** `type w ≤ 2ℓ(q)` из (2.1). Если тип меньше, то по Фрагмену — Линделёфу и (2.2)
-  `G ∈ PW([0,2ℓ'])`, `ℓ' < ℓ(q)`; по существованию и единственности `ℓ(q) ≤ ℓ'`. Противоречие.
-- **`b`.** Предел `G(iy) → 0`, как в рукописи.
+- **Uniqueness.** Let `w₁ = w₂ = F`. For fixed `x` put `f̂(k) = ψ₁(x,k) − ψ₂(x,k)` and
+  `E(k) = F(k)f̂(−k) − F(−k)f̂(k) = −2ik(φ₁ − φ₂)(x,k)`, where `φ` is the regular solution. The estimates
+  of the lemma in `Pairing` hold, so `ψ₁ = ψ₂` and `q₁ = q₂` almost everywhere.
+- **Type.** `type w ≤ 2ℓ(q)` by (2.1). If the type is smaller, then `G ∈ PW([0,2ℓ'])` with `ℓ' < ℓ(q)` by
+  the Phragmén–Lindelöf principle and (2.2); by existence and uniqueness `ℓ(q) ≤ ℓ'`, a contradiction.
+- **`b`.** From the limit `G(iy) → 0`, as in the manuscript.
 
-## Этап 5. Нижняя оценка (1.7)
+## Stage 5. The lower bound (1.7)
 
-По рукописи: Коши — Буняковский, мажорированная сходимость, (2.4). Конечность множества: в
-ограниченной области у `w ≢ 0` конечное число нулей.
+As in the manuscript: the Cauchy–Schwarz inequality, dominated convergence, (2.4). The set is finite
+because `w ≢ 0` has finitely many zeros in a bounded domain.
 
-## Этап 6. Лемма 3.1 и необходимость
+## Stage 6. Lemma 3.1 and necessity
 
-- **Бляшке.** Произведение §3.3 по типу `Σ z, Fin (S z)`: локально равномерная сходимость, `|B| < 1` в
-  `ℂ₋`, порядок нулей равен `S`, `B'/B = −2iP` на `ℝ` (3.2).
-- **Замена ссылки на Гарнетта.** `I(z) = e^{−2iℓz}w(z)/w(−z)`. У `I` и `B` одни и те же нули и полюсы,
-  поэтому `h = I/B` продолжается до целой функции без нулей и `h(z)·conj h(z̄) = 1`. Для конечных
-  частичных произведений `|I/B_n| ≤ 1` в `ℂ₋` (Фрагмен — Линделёф: `|B_n| → 1` на бесконечности), в
-  пределе `|h| ≤ 1`. Пусть `h = e^g`, `u = Re g`: `u(z̄) = −u(z)`, `u ≥ 0` в `ℂ₊`. Так как
-  `|sin nθ| ≤ n sin θ` на `[0,π]`, коэффициенты Тейлора `g` порядка `n ≥ 2` равны нулю, и
-  `h(z) = c e^{−iaz}`, `a ≥ 0`. Дальше по рукописи: `a = 0`, поскольку `type w = 2ℓ`.
-- Необходимость и случай `w(0) = 0` через (3.4) — по рукописи.
+- **Blaschke product.** The product of Section 3.3 is taken over the type `Σ z, Fin (S z)`: locally
+  uniform convergence, `|B| < 1` in `ℂ₋`, the orders of the zeros are given by `S`, and `B'/B = −2iP` on
+  `ℝ` (3.2).
+- **Replacement for the reference to Garnett's book.** `I(z) = e^{−2iℓz}w(z)/w(−z)`. The functions `I` and
+  `B` have the same zeros and poles, so `h = I/B` extends to an entire function without zeros, and
+  `h(z)·conj h(z̄) = 1`. For the finite partial products `|I/B_n| ≤ 1` in `ℂ₋` (Phragmén–Lindelöf:
+  `|B_n| → 1` at infinity), and in the limit `|h| ≤ 1`. Let `h = e^g`, `u = Re g`; then `u(z̄) = −u(z)` and
+  `u ≥ 0` in `ℂ₊`. Since `|sin nθ| ≤ n sin θ` on `[0,π]`, the Taylor coefficients of `g` of order `n ≥ 2`
+  vanish, and `h(z) = c e^{−iaz}`, `a ≥ 0`. Then `a = 0`, because `type w = 2ℓ`, as in the manuscript.
+- Necessity and the case `w(0) = 0` by means of (3.4) are as in the manuscript.
 
-## Этап 7. Восстановление по фазе
+## Stage 7. Reconstruction from the phase
 
-- (3.5): тождество Пуассона для свёртки двух ядер можно получить через `integral_inv_sub_inv`.
-- `H` определить на `L²` как множитель Фурье `−i sgn ξ`. Функция `U` строится по `Û = 2i·1_{ξ>0}D̂`; из
-  `D, D' ∈ L²` следует `Û ∈ L¹`.
-- (3.8) на стороне Фурье: `d, xd ∈ L²`, `∫d = 0` означает `d̂ ∈ H¹`, `d̂(0) = 0`, и умножение на
-  `sgn ξ` сохраняет `H¹`. Это то же тождество `xHd − H(xd) = 0`, что в рукописи. Для
-  `x/(1+x²)` преобразование Фурье есть `−iπ sgn(ξ)e^{−|ξ|}`.
-- Склейка по `ℝ`: лемма типа `differentiable_glue` из `Split.lean` соседнего проекта (там перекрытие
-  полос; здесь непрерывность на прямой, нужна теорема Морера: `Complex/HasPrimitives.lean`).
-- Единственность, следствие 3.2 (неравенство Минковского для интеграла) — по рукописи.
+- (3.5): the convolution identity for two Poisson kernels can be obtained from `integral_inv_sub_inv`.
+- Define `H` on `L²` as the Fourier multiplier `−i sgn ξ`. The function `U` is constructed from
+  `Û = 2i·1_{ξ>0}D̂`; since `D, D' ∈ L²`, we have `Û ∈ L¹`.
+- (3.8) on the Fourier side: `d, xd ∈ L²` and `∫d = 0` mean that `d̂ ∈ H¹` and `d̂(0) = 0`, and then
+  multiplication by `sgn ξ` stays in `H¹`. This is the identity `xHd − H(xd) = 0` of the manuscript. The
+  Fourier transform of `x/(1+x²)` is `−iπ sgn(ξ)e^{−|ξ|}`.
+- Gluing along `ℝ`: a lemma like `differentiable_glue` from `Split.lean` of the neighbouring project
+  (there two strips overlap; here the function is continuous on the line and Morera's theorem is needed:
+  `Complex/HasPrimitives.lean`).
+- Uniqueness and Corollary 3.2 (Minkowski's integral inequality) are as in the manuscript.
 
-## Этап 8. Первое доказательство теоремы 1.2
+## Stage 8. The first proof of Theorem 1.2
 
-По рукописи. Замечания:
+As in the manuscript, with the following remarks.
 
-- `ε = min(c/20, 1/4)`, `h ≥ 2ε`; все неравенства §4.1 проверены при чтении.
-- (4.3): `k_x = Im 1/(φ(ζ)−x)`, а `1/(φ(ζ)−x)` голоморфна в `ℂ₋` и `O(1/|ζ|)`. Поэтому вместо теории
-  гармонических функций достаточно формулы Коши для полуплоскости (`cauchy_strip` с предельным
-  переходом).
-- Биективность `φ` на область под графиком: нужна только представимость точек `Λ`. Рассуждение
-  рукописи об открытости и замкнутости либо теорема Банаха для `ζ = z + 2iε log(e+iζ)`.
-- Меру `ν` хранить как две функции на `ℝ` (по кривым `γ_±`). Сдвиг пути — теорема Коши для области
-  между `ℝ` и `γ_±`; удобно параметризовать `t + iuδh(t)`, `u ∈ [0,1]`.
-- `∫K_x(z)dx = π` при `z ∈ Ω`: `2iK_x = 1/(x−a−ih) − 1/(x−a+ih)` и `integral_inv_sub_inv`, без
-  аналитического продолжения.
-- Абсолютность постоянной в (1.5) проследить явно: `δ` и `C₀` — числа.
+- `ε = min(c/20, 1/4)`, `h ≥ 2ε`; all inequalities of Section 4.1 were checked while reading.
+- (4.3): `k_x = Im 1/(φ(ζ)−x)`, and `1/(φ(ζ)−x)` is holomorphic in `ℂ₋` and `O(1/|ζ|)`. So Cauchy's formula
+  for a half-plane (`cauchy_strip` and a limit) suffices instead of the theory of harmonic functions.
+- `φ` maps onto the domain below the graph: we only need that the points of `Λ` are in the image. Use
+  either the argument of the manuscript (the image is open and closed) or Banach's theorem for
+  `ζ = z + 2iε log(e+iζ)`.
+- Represent the measure `ν` by two functions on `ℝ` (one for each curve `γ_±`). The path is moved by
+  Cauchy's theorem in the domain between `ℝ` and `γ_±`; a convenient parametrization is `t + iuδh(t)`,
+  `u ∈ [0,1]`.
+- `∫K_x(z)dx = π` for `z ∈ Ω`: `2iK_x = 1/(x−a−ih) − 1/(x−a+ih)` and `integral_inv_sub_inv`, without
+  analytic continuation.
+- Keep track of the absolute constant in (1.5) explicitly: `δ` and `C₀` are numbers.
 
-## Этап 9. Раздел 6.1, 6.2
+## Stage 9. Sections 6.1 and 6.2
 
-- Плотность `z(F−1)`: `−i Σ_j d_j cos(a_j t)` на `[0,2]`, ряд сходится в `L²`, так как `a_j ∈ πℕ` различны.
-  Это (6.6), записанное для плотностей.
-- **Замена Руше** (`LocalZero`). Если `G` голоморфна в `|ζ| < 1` и `|G(ζ) − (1−e^{2iζ})| ≤ η` с малым
-  `η`, то у `G` есть ровно один нуль в `|ζ| ≤ 1/8`, он простой и `O(η)`. Доказательство: оценка Коши для
-  `G'`, сжатие `ζ ↦ ζ − iG(ζ)/2` (это шаг Ньютона при `G'(0) ≈ −2i`), простота из `G' ≠ 0`.
-- Спектры: `zu(1,z) = (1+S)sin z`, `u'(1,z) = cos z`; монотонность `S` между полюсами — как в рукописи.
+- The density of `z(F−1)` is `−i Σ_j d_j cos(a_j t)` on `[0,2]`; the series converges in `L²`, because the
+  `a_j ∈ πℕ` are distinct. This is (6.6) written for the densities.
+- **Replacement for Rouché's theorem** (`LocalZero`). If `G` is holomorphic in `|ζ| < 1` and
+  `|G(ζ) − (1−e^{2iζ})| ≤ η` with small `η`, then `G` has exactly one zero in `|ζ| ≤ 1/8`, and this zero is
+  simple and `O(η)`. Proof: Cauchy's estimate for `G'`, the contraction `ζ ↦ ζ − iG(ζ)/2` (a Newton step
+  with `G'(0) ≈ −2i`), and simplicity from `G' ≠ 0`.
+- The spectra: `zu(1,z) = (1+S)sin z`, `u'(1,z) = cos z`; `S` is monotone between the poles, as in the
+  manuscript.
 
-## Этап 10. Раздел 6.3
+## Stage 10. Section 6.3
 
-По рукописи: индексы — `Σ n, {j // |j| ≤ M_n}`, `realize`, сумма Римана для `1/(−i/2−πt)`, `LocalZero`.
-После получения нулей при больших `n` сдвинуть нумерацию.
+As in the manuscript: the indices are `Σ n, {j // |j| ≤ M_n}`; then `realize`, the Riemann sum for
+`1/(−i/2−πt)`, and `LocalZero`. Once the zeros are found for large `n`, shift the numbering.
 
-## Этап 11. Приложение A
+## Stage 11. Appendix A
 
-По рукописи. Существование с собственными значениями берётся из `jost_iff_eigen`, умножение на
-`∏(z+iκ_j)/(z−iκ_j)` — из (2.3).
+As in the manuscript. Existence with eigenvalues comes from `jost_iff_eigen`, and multiplication by
+`∏(z+iκ_j)/(z−iκ_j)` from (2.3).
 
-## Этап 12. Второе доказательство теоремы 1.2
+## Stage 12. The second proof of Theorem 1.2
 
-Модули этапа 8 не импортировать.
+The modules of Stage 8 must not be imported.
 
-- §5.1 по рукописи: `V`, `B`, `A = 4D(V)`, `χ`, (5.3).
-- **Регуляризация веса.** Вместо сглаживания взять
-  `Ψ_δ = 2√(1+s²) + 1_{s>0}(log(|B|²+δ) − log(1+δ) + As)`, `0 < δ ≤ 1`. Она непрерывна, гладкая вне `s = 0`,
-  `log(|B|²+δ)` субгармонична, скачок `∂_s` на `s = 0` равен `A − 4P_V/(1+δ) ≥ 0`. При `δ ↓ 0` функция
-  `Ψ_δ + 1_{s>0}log(1+δ)` убывает к `Ψ`, а поправка не больше `log 2`.
-- **Оценка Хёрмандера** для веса `ψ`, гладкого по обе стороны от `s = 0`, с неотрицательным скачком
-  `∂_sψ` и `Δψ ≥ κ > 0`. Для `α ∈ C_c^∞(ℂ)` и `T*α = −∂α + (∂ψ)α` интегрирование по частям в двух
-  полуплоскостях даёт
+- Section 5.1 is as in the manuscript: `V`, `B`, `A = 4D(V)`, `χ`, (5.3).
+- **Regularization of the weight.** Instead of mollifying, take
+  `Ψ_δ = 2√(1+s²) + 1_{s>0}(log(|B|²+δ) − log(1+δ) + As)`, `0 < δ ≤ 1`. It is continuous and smooth off
+  `s = 0`, `log(|B|²+δ)` is subharmonic, and the jump of `∂_s` at `s = 0` is `A − 4P_V/(1+δ) ≥ 0`. As
+  `δ ↓ 0`, the function `Ψ_δ + 1_{s>0}log(1+δ)` decreases to `Ψ`, and the correction is at most `log 2`.
+- **Hörmander's estimate** for a weight `ψ` that is smooth on both sides of `s = 0`, with a nonnegative
+  jump of `∂_sψ` and `Δψ ≥ κ > 0`. For `α ∈ C_c^∞(ℂ)` and `T*α = −∂α + (∂ψ)α`, integration by parts in the
+  two half-planes gives
 
        ∫|T*α|²e^{−ψ} = ∫|∂̄α|²e^{−ψ} + ¼∫Δψ|α|²e^{−ψ} + ¼∫_{s=0}[∂_sψ]|α|²e^{−ψ}dx.
 
-  Отсюда `|∫v ᾱ e^{−ψ}|² ≤ 4∫|v|²κ^{−1}e^{−ψ}·∫|T*α|²e^{−ψ}`, и теорема Рисса даёт `u` со слабым
-  уравнением `∂̄u = v`, `∫|u|²e^{−ψ} ≤ 4∫|v|²κ^{−1}e^{−ψ}`.
-- **Регулярность.** Применять сразу к `f = χp_σ − u`: слабо `∂̄f = 0`, `f ∈ L²_loc`. Свёртки `f*ρ_ε` с
-  радиальным ядром целые, по теореме о среднем `f*ρ_ε*ρ_δ = f*ρ_ε = f*ρ_δ`, поэтому `f` почти всюду
-  совпадает с целой функцией. Лемма Вейля не нужна.
-- **Предел `δ → 0`.** Целые `f_δ` ограничены как `Ce^{τ|s|}` равномерно по `δ`; выбрать локально
-  равномерно сходящуюся подпоследовательность (искать теорему Монтеля в Mathlib, она могла
-  понадобиться для `RiemannMapping.lean`) и применить лемму Фату к `|u_δ|²e^{−Ψ_δ}`.
-- Нули в `V`, оценки `o(1)`, симметризация и построение `F` — по рукописи.
+  Hence `|∫v ᾱ e^{−ψ}|² ≤ 4∫|v|²κ^{−1}e^{−ψ}·∫|T*α|²e^{−ψ}`, and the Riesz representation theorem gives `u`
+  with `∂̄u = v` in the weak sense and `∫|u|²e^{−ψ} ≤ 4∫|v|²κ^{−1}e^{−ψ}`.
+- **Regularity.** Apply it directly to `f = χp_σ − u`: weakly `∂̄f = 0`, and `f ∈ L²_loc`. The convolutions
+  `f*ρ_ε` with a radial kernel are entire, and `f*ρ_ε*ρ_δ = f*ρ_ε = f*ρ_δ` by the mean value theorem, so `f`
+  coincides almost everywhere with an entire function. The general form of Weyl's lemma is not needed.
+- **The limit `δ → 0`.** The entire functions `f_δ` are bounded by `Ce^{τ|s|}` uniformly in `δ`; choose a
+  locally uniformly convergent subsequence (Montel's theorem) and apply Fatou's lemma to
+  `|u_δ|²e^{−Ψ_δ}`.
+- The zeros at `V`, the `o(1)` estimates, the symmetrization and the construction of `F` are as in the
+  manuscript.
