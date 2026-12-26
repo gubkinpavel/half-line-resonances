@@ -7,14 +7,14 @@ The formalization covers every proof of the manuscript, including both proofs of
 Let $`q\in L^2(\mathbb R_+)`$ be real with compact support, and let $`\psi(x,z)`$ be the solution of $`-\psi''+q\psi=z^2\psi`$ that equals $`e^{izx}`$ for large $`x`$. The resonances of $`-\frac{d^2}{dx^2}+q`$ are the zeros of the Jost function $`w(z)=\psi(0,z)`$ in the open lower half-plane. For a multiset $`\Lambda`$ put
 
 ```math
-P_\Lambda(x)=\sum_{\lambda\in\Lambda}\frac{|\operatorname{Im}\lambda|}{|x-\lambda|^2}.
+P_\Lambda(x)=\sum_{\lambda\in\Lambda}\frac{|\mathrm{Im}\,\lambda|}{|x-\lambda|^2}.
 ```
 
 The main results, for operators without eigenvalues, are:
 
 - a characterization of the resonance sets in terms of the function $`P_\Gamma`$;
-- a multiset $`\Lambda`$ is contained in a resonance set if and only if $`P_\Lambda`$ is bounded and $`\Lambda`$ is disjoint from a logarithmic strip $`-\operatorname{Im}z\lt c\log(e+|z|)`$;
-- if $`q`$ is supported on $`[0,1]`$, then $`-\operatorname{Im}z-\frac12\log|z|-\frac14\log\log|z|\to\infty`$ along the resonances, and the divergence can be arbitrarily slow on a subsequence.
+- a multiset $`\Lambda`$ is contained in a resonance set if and only if $`P_\Lambda`$ is bounded and $`\Lambda`$ is disjoint from a logarithmic strip $`-\mathrm{Im}\,z\lt c\log(e+|z|)`$;
+- if $`q`$ is supported on $`[0,1]`$, then $`-\mathrm{Im}\,z-\frac12\log|z|-\frac14\log\log|z|\to\infty`$ along the resonances, and the divergence can be arbitrarily slow on a subsequence.
 
 The Lean statements are in [`Challenge.lean`](Challenge.lean). The proofs are in [`Solution.lean`](Solution.lean) and the library [`HalfLine/`](HalfLine).
 
